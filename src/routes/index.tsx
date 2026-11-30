@@ -41,7 +41,7 @@ const collections = [
   },
 ];
 
-const heroImages = ["/selah11.png", "/selah12.png", "/selah10.png"];
+const heroImages = ["/selah10.png", "/selah11.png", "/selah12.png"];
 
 function HomeHero() {
   const [activeImage, setActiveImage] = useState(0);
@@ -224,34 +224,121 @@ function HomeStories() {
   );
 }
 
+function HomeCollections() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const interactionTimeout = useRef<number | undefined>(undefined);
+  const [activePanel, setActivePanel] = useState(0);
+  const activePanelRef = useRef(0);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || window.matchMedia("(min-width: 768px), (prefers-reduced-motion: reduce)").matches) return;
+
+    let interval = 0;
+    const startAutoplay = () => {
+      window.clearInterval(interval);
+      interval = window.setInterval(() => {
+        const panels = Array.from(grid.querySelectorAll<HTMLElement>(".collection-feature__panel"));
+        if (panels.length < 2) return;
+        const next = (activePanelRef.current + 1) % panels.length;
+        activePanelRef.current = next;
+        setActivePanel(next);
+        grid.scrollTo({ left: panels[next].offsetLeft, behavior: "smooth" });
+      }, 5000);
+    };
+    const pauseAutoplay = () => {
+      window.clearInterval(interval);
+      window.clearTimeout(interactionTimeout.current);
+      interactionTimeout.current = window.setTimeout(startAutoplay, 8000);
+    };
+
+    startAutoplay();
+    grid.addEventListener("touchstart", pauseAutoplay, { passive: true });
+    grid.addEventListener("pointerdown", pauseAutoplay);
+    grid.addEventListener("focusin", pauseAutoplay);
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(interactionTimeout.current);
+      grid.removeEventListener("touchstart", pauseAutoplay);
+      grid.removeEventListener("pointerdown", pauseAutoplay);
+      grid.removeEventListener("focusin", pauseAutoplay);
+    };
+  }, []);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    let frame = 0;
+    const updateActivePanel = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const panels = Array.from(grid.querySelectorAll<HTMLElement>(".collection-feature__panel"));
+        const nearest = panels.reduce(
+          (best, panel, index) =>
+          Math.abs(panel.offsetLeft - grid.scrollLeft) < Math.abs(panels[best].offsetLeft - grid.scrollLeft)
+            ? index
+            : best,
+        0);
+        activePanelRef.current = nearest;
+        setActivePanel(nearest);
+      });
+    };
+    grid.addEventListener("scroll", updateActivePanel, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      grid.removeEventListener("scroll", updateActivePanel);
+    };
+  }, []);
+
+  return (
+    <section
+      id="collections"
+      className="home-collections collection-feature"
+      aria-label="Shop the Selah collections"
+    >
+      <div className="collection-feature__grid" ref={gridRef}>
+        {collections.map((item) => (
+          <article key={item.title} className="collection-feature__panel">
+            <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+            <div className="collection-feature__shade" />
+            <div className="collection-feature__copy">
+              <span className="collection-feature__eyebrow">{item.eyebrow}</span>
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+              <Link to={item.href} className="collection-feature__link">
+                {item.action} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="collection-feature__pagination" aria-label="Collection slides">
+        {collections.map((item, index) => (
+          <button
+            key={item.title}
+            type="button"
+            aria-label={`Show ${item.title}`}
+            aria-current={activePanel === index ? "true" : undefined}
+            onClick={() => {
+              const panel = gridRef.current?.querySelectorAll<HTMLElement>(".collection-feature__panel")[index];
+              panel?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+              activePanelRef.current = index;
+              setActivePanel(index);
+            }}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <StoreLayout>
       <AnnouncementSlider />
       <HomeHero />
 
-      <section
-        id="collections"
-        className="home-collections collection-feature"
-        aria-label="Shop the Selah collections"
-      >
-        <div className="collection-feature__grid">
-          {collections.map((item) => (
-            <article key={item.title} className="collection-feature__panel">
-              <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
-              <div className="collection-feature__shade" />
-              <div className="collection-feature__copy">
-                <span className="collection-feature__eyebrow">{item.eyebrow}</span>
-                <h2>{item.title}</h2>
-                <p>{item.description}</p>
-                <Link to={item.href} className="collection-feature__link">
-                  {item.action} <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <HomeCollections />
 
       {/* <section className="home-editorial-feature">
         <ChromeOrnament variant="heart" className="chrome-ornament--editorial" />
