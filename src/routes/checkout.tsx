@@ -5,7 +5,7 @@ import { StoreLayout } from "@/components/store/StoreLayout";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { orderService } from "@/services/orderService";
-import { paymentService } from "@/services/paymentService";
+import { stripeService } from "@/services/stripeService";
 import { customerService } from "@/services/customerService";
 import { useCurrency } from "@/context/CurrencyContext";
 import { HelpCircle, ChevronDown, ChevronUp, ShoppingBag } from "lucide-react";
@@ -55,7 +55,7 @@ export function CheckoutPage() {
   const shippingMethod = cart.deliveryMethod === "Lekki Phase 1 / Island Axis" ? "lekki" : cart.deliveryMethod === "Lagos Mainland" ? "mainland" : "london";
   const setDeliveryType = (type: "ship" | "pickup") => cart.setDeliveryMethod(type === "pickup" ? "London Boutique Pickup" : "London Standard Delivery");
   const setShippingMethod = (method: string) => cart.setDeliveryMethod(method === "lekki" ? "Lekki Phase 1 / Island Axis" : method === "mainland" ? "Lagos Mainland" : "London Standard Delivery");
-  const [paymentMethod, setPaymentMethod] = useState<"flutterwave" | "espees">("flutterwave");
+  const [paymentMethod, setPaymentMethod] = useState<"espees" | "stripe">("stripe");
   const [billingOption, setBillingOption] = useState<"same" | "different">("same");
   const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
 
@@ -167,7 +167,8 @@ export function CheckoutPage() {
             : shippingMethod === "lekki"
             ? "Lekki Phase 1 / Island Axis"
             : "Lagos Mainland",
-        paymentMethod: paymentMethod,
+        paymentMethod:
+          paymentMethod === "stripe" ? "Stripe" : "Espees Transfer",
         items: cart.items,
         subtotal: cart.subtotal,
         discount: cart.discount,
@@ -176,9 +177,9 @@ export function CheckoutPage() {
         total: finalTotal,
       });
 
-      if (paymentMethod === "flutterwave") {
-        const payment = await paymentService.initialise(order.id);
-        window.location.assign(payment.authorizationUrl);
+      if (paymentMethod === "stripe") {
+        const payment = await stripeService.initialise(order.id);
+        window.location.assign(payment.checkoutUrl);
         return;
       }
 
@@ -514,11 +515,11 @@ export function CheckoutPage() {
 
                 <div className="rounded-lg border border-gray-300 bg-white overflow-hidden">
                   
-                  {/* Flutterwave with Visa & Mastercard SVGs from Public */}
+                  {/* Stripe Card */}
                   <div
                     className={cn(
                       "p-5 border-b border-gray-200 transition-colors",
-                      paymentMethod === "flutterwave" && "bg-blue-50/40"
+                      paymentMethod === "stripe" && "bg-blue-50/40"
                     )}
                   >
                     <label className="flex items-center justify-between cursor-pointer">
@@ -526,11 +527,11 @@ export function CheckoutPage() {
                         <input
                           type="radio"
                           name="payment"
-                          checked={paymentMethod === "flutterwave"}
-                          onChange={() => setPaymentMethod("flutterwave")}
+                          checked={paymentMethod === "stripe"}
+                          onChange={() => setPaymentMethod("stripe")}
                           className="size-4 accent-black"
                         />
-                        <span className="text-base font-medium text-[#1A1A1A]">Flutterwave</span>
+                        <span className="text-base font-medium text-[#1A1A1A]">Stripe Card</span>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -539,9 +540,9 @@ export function CheckoutPage() {
                       </div>
                     </label>
 
-                    {paymentMethod === "flutterwave" && (
+                    {paymentMethod === "stripe" && (
                       <div className="mt-4 p-4 bg-gray-50 rounded-md border text-center text-xs text-gray-600">
-                        You’ll be redirected to Flutterwave to complete your purchase securely.
+                        You’ll be redirected to Stripe to complete your purchase securely.
                       </div>
                     )}
                   </div>
@@ -712,6 +713,8 @@ export function CheckoutPage() {
                   ? "Processing..."
                   : paymentMethod === "espees"
                     ? "Continue to Espees payment"
+                    : paymentMethod === "stripe"
+                    ? "Pay with Stripe"
                     : "Pay now"}
               </button>
 
@@ -792,9 +795,41 @@ export function CheckoutPage() {
                     {formatTotal(cart.subtotal, cart.discount, shippingCost)}
                   </span>
                 </div>
-              </div>
+                  </div>
 
-            </div>
+                  {/* Stripe with card brand SVGs from Public */}
+                  <div
+                    className={cn(
+                      "p-5 transition-colors",
+                      paymentMethod === "stripe" && "bg-blue-50/40"
+                    )}
+                  >
+                    <label className="flex items-center justify-between cursor-pointer">
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          name="payment"
+                          checked={paymentMethod === "stripe"}
+                          onChange={() => setPaymentMethod("stripe")}
+                          className="size-4 accent-black"
+                        />
+                        <span className="text-base font-medium text-[#1A1A1A]">Stripe Card</span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <img src="/visa.svg" alt="Visa" className="h-6 w-auto object-contain" />
+                        <img src="/master.svg" alt="Mastercard" className="h-6 w-auto object-contain" />
+                      </div>
+                    </label>
+
+                    {paymentMethod === "stripe" && (
+                      <div className="mt-4 p-4 bg-gray-50 rounded-md border text-center text-xs text-gray-600">
+                        You’ll be redirected to Stripe to complete your purchase securely.
+                      </div>
+                    )}
+                  </div>
+
+                </div>
           </div>
 
         </div>

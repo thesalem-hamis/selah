@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CreditCard, MessageCircle } from "lucide-react";
 import { StoreLayout } from "@/components/store/StoreLayout";
 import { orderService } from "@/services/orderService";
-import { paymentService } from "@/services/paymentService";
+import { stripeService } from "@/services/stripeService";
 import { useCurrency } from "@/context/CurrencyContext";
 
 export const Route = createFileRoute("/order/$id")({
@@ -38,13 +38,13 @@ function OrderPage() {
 
   const order = query.data;
 
-  const retryPayment = async () => {
+  const retryStripePayment = async () => {
     setPaymentBusy(true);
     setPaymentError("");
 
     try {
-      const payment = await paymentService.initialise(id);
-      window.location.assign(payment.authorizationUrl);
+      const payment = await stripeService.initialise(id);
+      window.location.assign(payment.checkoutUrl);
     } catch (error) {
       setPaymentError(
         error instanceof Error
@@ -208,9 +208,9 @@ function OrderPage() {
               </div>
             </div>
 
-            {/* Flutterwave payment */}
+            {/* Stripe payment */}
             {order.paymentStatus === "unpaid" &&
-            order.paymentMethod.toLowerCase().includes("flutterwave") ? (
+            order.paymentMethod.toLowerCase().includes("stripe") ? (
               <div className="mb-8 border border-[#E5E5E5] bg-white p-5">
                 <p className="text-sm">
                   Complete payment to confirm this order.
@@ -218,14 +218,14 @@ function OrderPage() {
 
                 <button
                   type="button"
-                  onClick={() => void retryPayment()}
+                  onClick={() => void retryStripePayment()}
                   disabled={paymentBusy}
                   className="selah-button mt-4 inline-flex h-11 items-center justify-center gap-2 bg-[#1A1A1A] px-5 text-[11px] font-bold uppercase tracking-[0.1em] text-white disabled:opacity-50"
                 >
                   <CreditCard className="size-4" />
                   {paymentBusy
                     ? "Opening payment..."
-                    : "Pay with Flutterwave"}
+                    : "Pay with Stripe"}
                 </button>
 
                 {paymentError ? (
