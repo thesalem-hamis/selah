@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Selah - Modern Modest Fashion" },
       {
         property: "og:description",
-        content: "Considered modest clothing, made in small batches and shipped across Nigeria.",
+        content: "Considered modest clothing, made in small batches and shipped across the World.",
       },
       { property: "og:type", content: "website" },
       {
