@@ -152,6 +152,9 @@ export function Hero() {
             <img
               src={src}
               alt={`Slide ${index + 1}`}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              decoding="async"
               className={`h-full w-full object-cover object-center md:object-[center_15%] transition-transform duration-1000 ease-out ${
                 isActive ? "scale-100" : "scale-105"
               }`}

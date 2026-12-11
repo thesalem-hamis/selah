@@ -2,7 +2,8 @@
 export const NGN_PER_UNIT = {
   NGN: 1,
   GBP: 1400,
-  USD: 1400,
+  USD: 1281,
+  EUR: 1385,
   ESPEES: 2050,
 } as const;
 

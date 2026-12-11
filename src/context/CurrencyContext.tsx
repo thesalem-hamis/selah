@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { formatPrice as formatMoney, formatTotal as formatMoneyTotal } from "@/lib/format";
 import type { ReactNode } from "react";
 
-export type StoreCurrency = "GBP" | "USD" | "NGN" | "ESPEES";
+export type StoreCurrency = "GBP" | "USD" | "EUR" | "NGN" | "ESPEES";
 
 interface CurrencyContextValue {
   currency: StoreCurrency;
@@ -17,7 +17,7 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 function readCurrency(): StoreCurrency {
   if (typeof window === "undefined") return "GBP";
   const stored = window.localStorage.getItem(STORAGE_KEY);
-  return stored === "USD" || stored === "NGN" || stored === "ESPEES" ? stored : "GBP";
+  return stored === "USD" || stored === "EUR" || stored === "NGN" || stored === "ESPEES" ? stored : "GBP";
 }
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {

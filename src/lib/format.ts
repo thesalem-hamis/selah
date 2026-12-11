@@ -13,7 +13,7 @@ export function formatPrice(value: number, currency: StoreCurrency = "GBP") {
   if (currency === "ESPEES")
     return `${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 }).format(amount)} Espees`;
   return new Intl.NumberFormat(
-    currency === "NGN" ? "en-NG" : currency === "USD" ? "en-US" : "en-GB",
+    currency === "NGN" ? "en-NG" : currency === "USD" ? "en-US" : currency === "EUR" ? "en-IE" : "en-GB",
     {
       style: "currency",
       currency,
