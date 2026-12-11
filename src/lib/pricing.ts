@@ -3,7 +3,7 @@ export const NGN_PER_UNIT = {
   NGN: 1,
   GBP: 1400,
   USD: 1400,
-  ESPEES: 1400,
+  ESPEES: 2050,
 } as const;
 
 export const FREE_SHIPPING_THRESHOLD = 100000;
