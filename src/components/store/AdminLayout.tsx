@@ -48,14 +48,6 @@ type NavigationGroup = {
   links: NavigationLink[];
 };
 
-type AdminNotification = {
-  id: number;
-  title: string;
-  description: string;
-  time: string;
-  unread: boolean;
-};
-
 const NAVIGATION_GROUPS: NavigationGroup[] = [
   {
     label: "GENERAL",
@@ -109,31 +101,6 @@ const NAVIGATION_GROUPS: NavigationGroup[] = [
     ],
   },
 ];
-
-const NOTIFICATIONS: AdminNotification[] = [
-  {
-    id: 1,
-    title: "New order received",
-    description: "Order #1234 from UK",
-    time: "2 min ago",
-    unread: true,
-  },
-  {
-    id: 2,
-    title: "Low stock alert",
-    description: "3 products running low",
-    time: "1 hour ago",
-    unread: true,
-  },
-  {
-    id: 3,
-    title: "Payment received",
-    description: "Order #1230 payment confirmed",
-    time: "3 hours ago",
-    unread: false,
-  },
-];
-
 const SIDEBAR_EXPANDED = 252;
 const SIDEBAR_COLLAPSED = 76;
 
@@ -345,7 +312,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
@@ -368,7 +334,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   /* Close transient UI on route change */
   useEffect(() => {
     setMobileMenuOpen(false);
-    setNotificationsOpen(false);
     setUserMenuOpen(false);
   }, [pathname]);
 
@@ -377,7 +342,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
-        setNotificationsOpen(false);
         setUserMenuOpen(false);
       }
     };
@@ -397,8 +361,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       document.body.style.overflow = previousOverflow;
     };
   }, [mobileMenuOpen]);
-
-  const unreadCount = NOTIFICATIONS.filter((item) => item.unread).length;
 
   return (
     <div className="theme-admin min-h-screen bg-background text-foreground">
@@ -640,7 +602,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
                   aria-controls="account-menu"
                   onClick={() => {
                     setUserMenuOpen((value) => !value);
-                    setNotificationsOpen(false);
                   }}
                   className={cn(
                     "flex h-9 items-center gap-2 rounded-md px-1.5 transition-colors hover:bg-muted sm:px-2",
