@@ -129,27 +129,27 @@
   --sidebar-ring: oklch(0.55 0.11 350);
 }
 
-/* Admin surface: deliberately cool, neutral SaaS look - not the storefront */
+/* Admin surface: warm site palette matching the storefront */
 .theme-admin {
   --radius: 0.625rem;
-  --background: oklch(0.978 0.004 250);
-  --foreground: oklch(0.22 0.02 255);
+  --background: oklch(0.978 0.008 75);
+  --foreground: oklch(0.2 0.015 330);
   --surface: oklch(1 0 0);
-  --sand: oklch(0.94 0.006 250);
+  --sand: oklch(0.93 0.035 350);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.02 255);
+  --card-foreground: oklch(0.2 0.015 330);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.02 255);
+  --popover-foreground: oklch(0.2 0.015 330);
   --primary: oklch(0.55 0.11 350);
   --primary-foreground: oklch(0.997 0.003 20);
   --secondary: oklch(0.93 0.035 350);
   --secondary-foreground: oklch(0.2 0.015 330);
-  --muted: oklch(0.95 0.008 285);
+  --muted: oklch(0.96 0.015 220);
   --muted-foreground: oklch(0.5 0.025 330);
   --accent: oklch(0.55 0.11 350);
   --accent-foreground: oklch(0.997 0.003 20);
-  --border: oklch(0.83 0.01 285);
-  --input: oklch(0.83 0.01 285);
+  --border: oklch(0.88 0.012 75);
+  --input: oklch(0.88 0.012 75);
   --ring: oklch(0.55 0.11 350);
   --sidebar: oklch(0.2 0.015 330);
   --sidebar-foreground: oklch(0.95 0.008 285);

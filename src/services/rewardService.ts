@@ -127,7 +127,7 @@ export const rewardService = {
     const customerIds = [...new Set(posts.map((post) => post.customer_id))];
     const [profiles, signedImages] = await Promise.all([
       customerIds.length
-        ? client.from("profiles").select("id,name").in("id", customerIds)
+        ? client.from("profiles").select("id,name,email").in("id", customerIds)
         : Promise.resolve({ data: [], error: null }),
       Promise.all(posts.map((post) => client.storage.from("rewards-evidence").createSignedUrl(post.image_url, 300))),
     ]);
@@ -151,7 +151,7 @@ export const rewardService = {
     const redemptions = data ?? [];
     const customerIds = [...new Set(redemptions.map((redemption) => redemption.customer_id))];
     const { data: profiles, error: profileError } = customerIds.length
-      ? await client.from("profiles").select("id,name").in("id", customerIds)
+      ? await client.from("profiles").select("id,name,email").in("id", customerIds)
       : { data: [], error: null };
     if (profileError) throw new Error(profileError.message);
     const profileById = new Map((profiles ?? []).map((profile) => [profile.id, profile]));
