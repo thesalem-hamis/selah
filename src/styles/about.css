@@ -1,7 +1,7 @@
 .about-page {
-  --about-ink: var(--selah-charcoal, #292724);
-  --about-ivory: var(--selah-ivory, #f7f4ef);
-  --about-earth: var(--selah-earth, #756354);
+  --about-ink: var(--selah-charcoal, #222124);
+  --about-ivory: var(--selah-ivory, #f4f5f7);
+  --about-earth: var(--selah-earth, #222124);
   --about-silver: var(--selah-silver, #b9b8b5);
   color: var(--about-ink);
   padding: 1.25rem clamp(1rem, 2.2vw, 2.5rem) 2.5rem;
@@ -146,8 +146,8 @@
 .about-hero__shade {
   z-index: 2;
   background:
-    linear-gradient(90deg, rgb(24 21 19 / 58%) 0%, rgb(24 21 19 / 20%) 52%, transparent 100%),
-    linear-gradient(0deg, rgb(24 21 19 / 26%), transparent 42%);
+    linear-gradient(90deg, rgb(34 33 36 / 58%) 0%, rgb(34 33 36 / 20%) 52%, transparent 100%),
+    linear-gradient(0deg, rgb(34 33 36 / 26%), transparent 42%);
 }
 
 .about-hero__copy {
@@ -265,7 +265,7 @@
   padding: 0.65rem 0.9rem;
   border: 1px solid rgb(255 255 255 / 55%);
   border-radius: 99px;
-  background: rgb(247 244 239 / 88%);
+  background: rgb(244 245 247 / 88%);
   font-size: 0.62rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -434,7 +434,7 @@
 
 .about-invite__shade {
   z-index: -1;
-  background: linear-gradient(90deg, rgb(33 28 25 / 62%), rgb(33 28 25 / 38%));
+  background: linear-gradient(90deg, rgb(34 33 36 / 62%), rgb(34 33 36 / 38%));
 }
 
 .about-invite h2 {
@@ -516,8 +516,8 @@
   .about-hero__shade {
     background: linear-gradient(
       0deg,
-      rgb(24 21 19 / 68%) 0%,
-      rgb(24 21 19 / 20%) 60%,
+      rgb(34 33 36 / 68%) 0%,
+      rgb(34 33 36 / 20%) 60%,
       transparent 100%
     );
   }
@@ -650,7 +650,7 @@
 
 .about-values {
   background:
-    radial-gradient(ellipse at 8% 5%, rgb(229 52 138 / 6%), transparent 33%),
+    radial-gradient(ellipse at 8% 5%, rgb(232 50 145 / 6%), transparent 33%),
     radial-gradient(ellipse at 94% 92%, rgb(185 184 181 / 16%), transparent 34%),
     linear-gradient(140deg, #fff, var(--about-ivory));
 }
@@ -671,13 +671,13 @@
   border-color: var(--selah-pink);
   background: var(--selah-pink);
   color: var(--selah-charcoal);
-  box-shadow: 0 3px 14px rgb(229 52 138 / 20%);
+  box-shadow: 0 3px 14px rgb(232 50 145 / 20%);
 }
 
 .about-pill:hover,
 .about-pill--light:hover {
-  border-color: #c91d72;
-  background: #c91d72;
+  border-color: #c91f7b;
+  background: #c91f7b;
   color: var(--selah-ivory);
 }
 
@@ -700,12 +700,12 @@
 
 .about-founders__text,
 .about-values {
-  background-color: #eaf5fa;
+  background-color: #eef0f3;
   background-image:
     radial-gradient(ellipse 58% 44% at 0% 0%, rgb(244 164 198 / 54%), transparent 82%),
     radial-gradient(ellipse 52% 44% at 100% 100%, rgb(158 207 231 / 65%), transparent 82%),
     radial-gradient(ellipse 38% 34% at 87% 6%, rgb(255 217 231 / 76%), transparent 82%),
-    linear-gradient(135deg, #dceef7 0%, #fff2f8 54%, #e5f3f8 100%),
+    linear-gradient(135deg, #dceef7 0%, #f8e9f2 54%, #e5f3f8 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 99C49 88 21 68 21 45c0-24 29-31 39-7 10-24 39-17 39 7 0 23-28 43-39 54Z' fill='none' stroke='%23e5348a' stroke-opacity='.18' stroke-width='2'/%3E%3C/svg%3E");
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
   background-size:
@@ -746,7 +746,7 @@
     radial-gradient(ellipse 48% 38% at 5% 3%, rgb(242 174 205 / 30%), transparent 82%),
     radial-gradient(ellipse 50% 42% at 96% 100%, rgb(171 215 235 / 44%), transparent 82%),
     radial-gradient(ellipse 36% 31% at 87% 8%, rgb(255 224 236 / 54%), transparent 82%),
-    linear-gradient(135deg, #eaf5fa 0%, #fff8fb 52%, #eff7fb 100%),
+    linear-gradient(135deg, #eef0f3 0%, #fff 52%, #eff7fb 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 99C49 88 21 68 21 45c0-24 29-31 39-7 10-24 39-17 39 7 0 23-28 43-39 54Z' fill='none' stroke='%23e5348a' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E");
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
   background-size:
@@ -809,7 +809,7 @@
 .about-founders__text,
 .about-values {
   background-image:
-    linear-gradient(135deg, rgb(247 244 239 / 64%), rgb(255 247 251 / 54%)), url("/cloud.png"),
+    linear-gradient(135deg, rgb(244 245 247 / 64%), rgb(255 247 251 / 54%)), url("/cloud.png"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 99C49 88 21 68 21 45c0-24 29-31 39-7 10-24 39-17 39 7 0 23-28 43-39 54Z' fill='none' stroke='%23e5348a' stroke-opacity='.12' stroke-width='2'/%3E%3C/svg%3E");
   background-repeat: no-repeat, no-repeat, repeat;
   background-size:
@@ -900,7 +900,7 @@
 }
 .about-intro__caption {
   color: white;
-  background: #29272480;
+  background: #22212480;
   padding: 0.7rem 1rem;
   border-radius: 99px;
   backdrop-filter: blur(12px);

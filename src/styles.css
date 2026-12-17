@@ -1,7 +1,352 @@
+/* @import "tailwindcss"; */
+/* @source "../src"; */
+/* @import "tw-animate-css"; */
+/* @import "./styles/buttons.css"; */
+
+/* @custom-variant dark (&:is(.dark *)); */
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+/* @theme inline { */
+  /* --font-display: "Poppins", sans-serif; */
+  /* --font-sans: "Poppins", sans-serif; */
+  /* --font-selah: "Poppins", sans-serif; */
+  /* --radius-sm: calc(var(--radius) - 4px); */
+  /* --radius-md: calc(var(--radius) - 2px); */
+  /* --radius-lg: var(--radius); */
+  /* --radius-xl: calc(var(--radius) + 4px); */
+  /* --radius-2xl: calc(var(--radius) + 8px); */
+  /* --radius-3xl: calc(var(--radius) + 12px); */
+  /* --radius-4xl: calc(var(--radius) + 16px); */
+  /* --shadow-soft: */
+    /* 0 1px 2px oklch(0.2 0.015 330 / 0.04), 0 8px 24px -12px oklch(0.2 0.015 330 / 0.14); */
+  /* --shadow-lift: */
+    /* 0 2px 6px oklch(0.2 0.015 330 / 0.06), 0 24px 48px -24px oklch(0.2 0.015 330 / 0.2); */
+  /* --shadow-nav: 0 -1px 0 oklch(0.2 0.015 330 / 0.06), 0 -12px 32px -18px oklch(0.2 0.015 330 / 0.2); */
+  /* --color-success: var(--success); */
+  /* --color-success-foreground: var(--success-foreground); */
+  /* --color-warning: var(--warning); */
+  /* --color-warning-foreground: var(--warning-foreground); */
+  /* --color-sand: var(--sand); */
+  /* --color-surface: var(--surface); */
+
+  /* --color-background: var(--background); */
+  /* --color-foreground: var(--foreground); */
+  /* --color-card: var(--card); */
+  /* --color-card-foreground: var(--card-foreground); */
+  /* --color-popover: var(--popover); */
+  /* --color-popover-foreground: var(--popover-foreground); */
+  /* --color-primary: var(--primary); */
+  /* --color-primary-foreground: var(--primary-foreground); */
+  /* --color-secondary: var(--secondary); */
+  /* --color-secondary-foreground: var(--secondary-foreground); */
+  /* --color-muted: var(--muted); */
+  /* --color-muted-foreground: var(--muted-foreground); */
+  /* --color-accent: var(--accent); */
+  /* --color-accent-foreground: var(--accent-foreground); */
+  /* --color-destructive: var(--destructive); */
+  /* --color-destructive-foreground: var(--destructive-foreground); */
+  /* --color-border: var(--border); */
+  /* --color-input: var(--input); */
+  /* --color-ring: var(--ring); */
+  /* --color-ring-offset-background: var(--background); */
+  /* --color-chart-1: var(--chart-1); */
+  /* --color-chart-2: var(--chart-2); */
+  /* --color-chart-3: var(--chart-3); */
+  /* --color-chart-4: var(--chart-4); */
+  /* --color-chart-5: var(--chart-5); */
+  /* --color-sidebar: var(--sidebar); */
+  /* --color-sidebar-foreground: var(--sidebar-foreground); */
+  /* --color-sidebar-primary: var(--sidebar-primary); */
+  /* --color-sidebar-primary-foreground: var(--sidebar-primary-foreground); */
+  /* --color-sidebar-accent: var(--sidebar-accent); */
+  /* --color-sidebar-accent-foreground: var(--sidebar-accent-foreground); */
+  /* --color-sidebar-border: var(--sidebar-border); */
+  /* --color-sidebar-ring: var(--sidebar-ring); */
+/* } */
+
+/* :root { */
+  /* --radius: 0.75rem; */
+
+  /* Selah landing page palette */
+  /* --selah-ivory: #f7f4ef; */
+  /* --selah-earth: #756354; */
+  /* --selah-charcoal: #292724; */
+  /* --selah-silver: #b9b8b5; */
+  /* --selah-pink: #e5348a; */
+  /* Height of the homepage announcement bar, including its margins. */
+  /* --selah-hero-offset: 59px; */
+
+  /* Selah Girl Society - cloud white / pink / sky / chrome palette */
+  /* White is the storefront's dominant canvas. */
+  /* --background: oklch(1 0 0); */
+  /* --foreground: oklch(0.2 0.015 330); */
+  /* --surface: oklch(0.92 0.004 255); */
+  /* --sand: oklch(0.93 0.035 350); */
+  /* --card: oklch(0.97 0.003 255); */
+  /* --card-foreground: oklch(0.2 0.015 330); */
+  /* --popover: oklch(1 0 0); */
+  /* --popover-foreground: oklch(0.2 0.015 330); */
+  /* --primary: oklch(0.84 0.08 350); */
+  /* --primary-foreground: oklch(0.2 0.015 330); */
+  /* --secondary: oklch(0.93 0.03 220); */
+  /* --secondary-foreground: oklch(0.2 0.015 330); */
+  /* --muted: oklch(0.96 0.015 220); */
+  /* --muted-foreground: oklch(0.5 0.025 330); */
+  /* --accent: oklch(0.55 0.11 350); */
+  /* --accent-foreground: oklch(0.997 0.003 20); */
+  /* --destructive: oklch(0.552 0.19 25); */
+  /* --destructive-foreground: oklch(0.98 0.012 84); */
+  /* --success: oklch(0.55 0.11 150); */
+  /* --success-foreground: oklch(0.98 0.012 84); */
+  /* --warning: oklch(0.72 0.13 75); */
+  /* --warning-foreground: oklch(0.25 0.02 132); */
+  /* --border: oklch(0.73 0.008 255); */
+  /* --input: oklch(0.73 0.008 255); */
+  /* --ring: oklch(0.55 0.11 350); */
+  /* --chart-1: oklch(0.55 0.11 350); */
+  /* --chart-2: oklch(0.84 0.08 350); */
+  /* --chart-3: oklch(0.93 0.03 220); */
+  /* --chart-4: oklch(0.83 0.01 285); */
+  /* --chart-5: oklch(0.91 0.04 310); */
+  /* --sidebar: oklch(1 0 0); */
+  /* --sidebar-foreground: oklch(0.2 0.015 330); */
+  /* --sidebar-primary: oklch(0.55 0.11 350); */
+  /* --sidebar-primary-foreground: oklch(0.997 0.003 20); */
+  /* --sidebar-accent: oklch(0.93 0.035 350); */
+  /* --sidebar-accent-foreground: oklch(0.2 0.015 330); */
+  /* --sidebar-border: oklch(0.83 0.01 285); */
+  /* --sidebar-ring: oklch(0.55 0.11 350); */
+/* } */
+
+/* Admin surface: deliberately cool, neutral SaaS look - not the storefront */
+/* .theme-admin { */
+  /* --radius: 0.625rem; */
+  /* --background: oklch(0.978 0.004 250); */
+  /* --foreground: oklch(0.22 0.02 255); */
+  /* --surface: oklch(1 0 0); */
+  /* --sand: oklch(0.94 0.006 250); */
+  /* --card: oklch(1 0 0); */
+  /* --card-foreground: oklch(0.22 0.02 255); */
+  /* --popover: oklch(1 0 0); */
+  /* --popover-foreground: oklch(0.22 0.02 255); */
+  /* --primary: oklch(0.55 0.11 350); */
+  /* --primary-foreground: oklch(0.997 0.003 20); */
+  /* --secondary: oklch(0.93 0.035 350); */
+  /* --secondary-foreground: oklch(0.2 0.015 330); */
+  /* --muted: oklch(0.95 0.008 285); */
+  /* --muted-foreground: oklch(0.5 0.025 330); */
+  /* --accent: oklch(0.55 0.11 350); */
+  /* --accent-foreground: oklch(0.997 0.003 20); */
+  /* --border: oklch(0.83 0.01 285); */
+  /* --input: oklch(0.83 0.01 285); */
+  /* --ring: oklch(0.55 0.11 350); */
+  /* --sidebar: oklch(0.2 0.015 330); */
+  /* --sidebar-foreground: oklch(0.95 0.008 285); */
+  /* --sidebar-primary: oklch(0.72 0.1 350); */
+  /* --sidebar-primary-foreground: oklch(0.2 0.015 330); */
+  /* --sidebar-accent: oklch(0.28 0.02 330); */
+  /* --sidebar-accent-foreground: oklch(0.997 0.003 20); */
+  /* --sidebar-border: oklch(0.31 0.02 330); */
+  /* --sidebar-ring: oklch(0.72 0.1 350); */
+/* } */
+
+/* @layer base { */
+  /* * { */
+    /* border-color: var(--color-border); */
+  /* } */
+
+  /* body { */
+    /* background-color: var(--color-background); */
+    /* color: var(--color-foreground); */
+    /* font-family: var(--font-sans); */
+    /* -webkit-font-smoothing: antialiased; */
+  /* } */
+
+  /* h1, */
+  /* h2, */
+  /* h3, */
+  /* .font-display { */
+    /* font-family: var(--font-display); */
+    /* font-weight: 400; */
+    /* letter-spacing: -0.015em; */
+  /* } */
+
+  /* ::selection { */
+    /* background: var(--accent); */
+    /* color: var(--accent-foreground); */
+  /* } */
+/* } */
+
+/* Shared crisp silver canvas for every storefront route. */
+/* .storefront-shell { */
+  /* background-color: var(--background); */
+  /* background-image: none; */
+/* } */
+
+/* .storefront-shell > main { */
+  /* background: transparent; */
+/* } */
+
+/* @utility container-page { */
+  /* width: 100%; */
+  /* margin-inline: auto; */
+  /* max-width: 90rem; */
+  /* padding-inline: 1.25rem; */
+  /* @media (width >= 768px) { */
+    /* padding-inline: 2rem; */
+  /* } */
+  /* @media (width >= 1280px) { */
+    /* padding-inline: 3rem; */
+  /* } */
+/* } */
+
+/* @utility eyebrow { */
+  /* font-size: 0.6875rem; */
+  /* text-transform: uppercase; */
+  /* letter-spacing: 0.24em; */
+  /* font-weight: 600; */
+  /* color: var(--accent); */
+/* } */
+
+/* @utility safe-bottom { */
+  /* padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); */
+/* } */
+
+/* @utility selah-gradient { */
+  /* background-image: linear-gradient( */
+    /* 135deg, */
+    /* oklch(0.997 0.003 20), */
+    /* oklch(0.93 0.035 350), */
+    /* oklch(0.84 0.08 350), */
+    /* oklch(0.93 0.03 220) */
+  /* ); */
+/* } */
+
+/* @utility no-scrollbar { */
+  /* scrollbar-width: none; */
+  /* &::-webkit-scrollbar { */
+    /* display: none; */
+  /* } */
+/* } */
+
+/* @keyframes rise-in { */
+  /* from { */
+    /* opacity: 0; */
+    /* transform: translateY(14px); */
+  /* } */
+  /* to { */
+    /* opacity: 1; */
+    /* transform: none; */
+  /* } */
+/* } */
+
+/* @keyframes fade-in { */
+  /* from { */
+    /* opacity: 0; */
+  /* } */
+  /* to { */
+    /* opacity: 1; */
+  /* } */
+/* } */
+
+/* @keyframes pop { */
+  /* 0% { */
+    /* transform: scale(1); */
+  /* } */
+  /* 45% { */
+    /* transform: scale(1.28); */
+  /* } */
+  /* 100% { */
+    /* transform: scale(1); */
+  /* } */
+/* } */
+
+/* @utility animate-rise { */
+  /* animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; */
+/* } */
+
+/* @utility animate-fade { */
+  /* animation: fade-in 0.5s ease both; */
+/* } */
+
+/* @utility animate-pop { */
+  /* animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1); */
+/* } */
+
+/* @keyframes fade-up { */
+  /* from { */
+    /* opacity: 0; */
+    /* transform: translateY(24px); */
+  /* } */
+  /* to { */
+    /* opacity: 1; */
+    /* transform: none; */
+  /* } */
+/* } */
+
+/* @keyframes pulse-slow { */
+  /* 0%, */
+  /* 100% { */
+    /* opacity: 0.3; */
+    /* transform: scale(1); */
+  /* } */
+  /* 50% { */
+    /* opacity: 0.6; */
+    /* transform: scale(1.05); */
+  /* } */
+/* } */
+
+/* @keyframes bounce-slow { */
+  /* 0%, */
+  /* 100% { */
+    /* transform: translateY(0); */
+  /* } */
+  /* 50% { */
+    /* transform: translateY(8px); */
+  /* } */
+/* } */
+
+/* @utility animate-fade-up { */
+  /* animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; */
+/* } */
+
+/* @utility animate-pulse-slow { */
+  /* animation: pulse-slow 6s ease-in-out infinite; */
+/* } */
+
+/* @utility animate-bounce-slow { */
+  /* animation: bounce-slow 2.5s ease-in-out infinite; */
+/* } */
+
+/* @media (min-width: 768px) { */
+  /* :root { */
+    /* --selah-hero-offset: 55px; */
+  /* } */
+/* } */
+
+
+
+
+
 @import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/mona-sans/wdth.css";
 @import "./styles/buttons.css";
+@import "./styles/theme.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -20,9 +365,9 @@
  */
 
 @theme inline {
-  --font-display: "Poppins", sans-serif;
-  --font-sans: "Poppins", sans-serif;
-  --font-selah: "Poppins", sans-serif;
+  --font-display: "Mona Sans Variable", "Mona Sans", system-ui, sans-serif;
+  --font-sans: "Mona Sans Variable", "Mona Sans", system-ui, sans-serif;
+  --font-selah: "Mona Sans Variable", "Mona Sans", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -80,30 +425,37 @@
 :root {
   --radius: 0.75rem;
 
-  /* Selah landing page palette */
-  --selah-ivory: #f7f4ef;
-  --selah-earth: #756354;
-  --selah-charcoal: #292724;
-  --selah-silver: #b9b8b5;
-  --selah-pink: #e5348a;
+  /* Selah brand palette (single source of truth) */
+  --selah-blush: #f2d7e8; /* Soft Blush Pink */
+  --selah-pink: #e83291; /* Signature Pink */
+  --selah-pink-deep: #c91f7b;
+  --selah-silver-light: #dde0e5; /* Light Silver */
+  --selah-silver: #bfc3ca; /* Chrome Silver (also the browser bar) */
+  --selah-white: #ffffff;
+  --selah-black: #222124; /* Soft Black */
+  --selah-ivory: #f4f5f7;
+  --selah-earth: #222124;
+  --selah-charcoal: #222124;
+  /* Height of the homepage announcement bar, including its margins. */
+  --selah-hero-offset: 59px;
 
   /* Selah Girl Society - cloud white / pink / sky / chrome palette */
   /* White is the storefront's dominant canvas. */
   --background: oklch(1 0 0);
-  --foreground: oklch(0.2 0.015 330);
-  --surface: oklch(0.92 0.004 255);
-  --sand: oklch(0.93 0.035 350);
-  --card: oklch(0.97 0.003 255);
-  --card-foreground: oklch(0.2 0.015 330);
+  --foreground: oklch(0.25 0.006 301);
+  --surface: oklch(0.906 0.008 261);
+  --sand: oklch(0.906 0.037 340);
+  --card: oklch(0.975 0.004 261);
+  --card-foreground: oklch(0.25 0.006 301);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.015 330);
-  --primary: oklch(0.84 0.08 350);
-  --primary-foreground: oklch(0.2 0.015 330);
-  --secondary: oklch(0.93 0.03 220);
-  --secondary-foreground: oklch(0.2 0.015 330);
-  --muted: oklch(0.96 0.015 220);
-  --muted-foreground: oklch(0.5 0.025 330);
-  --accent: oklch(0.55 0.11 350);
+  --popover-foreground: oklch(0.25 0.006 301);
+  --primary: oklch(0.629 0.228 354);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.906 0.037 340);
+  --secondary-foreground: oklch(0.25 0.006 301);
+  --muted: oklch(0.953 0.006 261);
+  --muted-foreground: oklch(0.5 0.01 290);
+  --accent: oklch(0.629 0.228 354);
   --accent-foreground: oklch(0.997 0.003 20);
   --destructive: oklch(0.552 0.19 25);
   --destructive-foreground: oklch(0.98 0.012 84);
@@ -111,22 +463,22 @@
   --success-foreground: oklch(0.98 0.012 84);
   --warning: oklch(0.72 0.13 75);
   --warning-foreground: oklch(0.25 0.02 132);
-  --border: oklch(0.73 0.008 255);
-  --input: oklch(0.73 0.008 255);
-  --ring: oklch(0.55 0.11 350);
-  --chart-1: oklch(0.55 0.11 350);
-  --chart-2: oklch(0.84 0.08 350);
-  --chart-3: oklch(0.93 0.03 220);
-  --chart-4: oklch(0.83 0.01 285);
+  --border: oklch(0.816 0.011 262);
+  --input: oklch(0.816 0.011 262);
+  --ring: oklch(0.629 0.228 354);
+  --chart-1: oklch(0.629 0.228 354);
+  --chart-2: oklch(0.906 0.037 340);
+  --chart-3: oklch(0.906 0.008 261);
+  --chart-4: oklch(0.816 0.011 262);
   --chart-5: oklch(0.91 0.04 310);
   --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.2 0.015 330);
-  --sidebar-primary: oklch(0.55 0.11 350);
+  --sidebar-foreground: oklch(0.25 0.006 301);
+  --sidebar-primary: oklch(0.629 0.228 354);
   --sidebar-primary-foreground: oklch(0.997 0.003 20);
-  --sidebar-accent: oklch(0.93 0.035 350);
+  --sidebar-accent: oklch(0.906 0.037 340);
   --sidebar-accent-foreground: oklch(0.2 0.015 330);
-  --sidebar-border: oklch(0.83 0.01 285);
-  --sidebar-ring: oklch(0.55 0.11 350);
+  --sidebar-border: oklch(0.816 0.011 262);
+  --sidebar-ring: oklch(0.629 0.228 354);
 }
 
 /* Admin surface: deliberately cool, neutral SaaS look - not the storefront */
@@ -162,6 +514,22 @@
 }
 
 @layer base {
+  html {
+    /* Chrome Silver shows behind the page on overscroll and under the mobile browser bar. */
+    background-color: var(--selah-silver);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   * {
     border-color: var(--color-border);
   }
@@ -170,7 +538,10 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
   }
 
   h1,
@@ -178,8 +549,8 @@
   h3,
   .font-display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
@@ -327,4 +698,26 @@
 
 @utility animate-bounce-slow {
   animation: bounce-slow 2.5s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --selah-hero-offset: 55px;
+  }
+}
+
+/* Headings: Mona Sans, heavy and slightly wide, tight tracking. */
+.storefront-shell h1,
+.storefront-shell h2,
+.storefront-shell .home-collection-copy h3 {
+  font-family: var(--font-display) !important;
+  font-variation-settings: "wdth" 112;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.05;
+}
+
+/* Sentence case for the announcements. */
+.home-shipping-note {
+  text-transform: none;
 }

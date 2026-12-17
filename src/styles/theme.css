@@ -1,0 +1,189 @@
+/*
+ * Selah brand theme layer. Refines every storefront page.
+ * Colours only come from the six brand swatches:
+ *   blush #f2d7e8 · pink #e83291 · light silver #dde0e5 · chrome silver #bfc3ca · white · soft black #222124
+ * Styling only: no markup or layout structure is changed here.
+ * Rules are nested under `html body` so they outrank per-page stylesheets regardless of load order.
+ */
+:root {
+  --glass-bg: linear-gradient(145deg, rgb(255 255 255 / 86%), rgb(221 224 229 / 62%));
+  --glass-border: 1px solid rgb(255 255 255 / 80%);
+  --glass-shadow:
+    inset 0 1px 1px #fff,
+    0 1px 2px rgb(34 33 36 / 5%),
+    0 18px 40px -18px rgb(34 33 36 / 22%);
+  --radius-card: 22px;
+}
+
+html body {
+/* Page canvas: crisp white fading into light silver, like the reference boards. */
+.storefront-shell,
+.storefront-shell--clean,
+.storefront-shell--about,
+.storefront-shell--828 {
+  background-color: #fff;
+  background-image: linear-gradient(180deg, #fff 0%, #f4f5f7 55%, #eceef1 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  color: var(--selah-black);
+}
+
+/* Header: light silver glass with a chrome hairline. */
+.selah-header.is-solid {
+  border-color: var(--selah-silver);
+}
+.selah-header.is-solid::before {
+  background: linear-gradient(180deg, rgb(255 255 255 / 78%), rgb(221 224 229 / 92%));
+}
+
+/* Eyebrows and small labels. */
+.eyebrow {
+  color: var(--selah-pink);
+  font-weight: 700;
+}
+
+/* Pill buttons: signature pink, soft lift on hover. */
+.selah-button {
+  font-weight: 700 !important;
+  box-shadow: 0 10px 22px -12px rgb(232 50 145 / 70%) !important;
+}
+.selah-button:hover:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(-1px);
+}
+.selah-button.selah-button--outline {
+  box-shadow: none !important;
+  background: rgb(255 255 255 / 70%) !important;
+}
+
+/* Hero + collection tiles: rounded, with a soft black shade. */
+.selah-hero,
+.home-collection {
+  border-radius: var(--radius-card);
+}
+.home-hero-shade,
+.selah-hero__shade {
+  background: linear-gradient(180deg, rgb(34 33 36 / 18%) 0%, rgb(34 33 36 / 0%) 38%, rgb(34 33 36 / 52%) 100%);
+}
+.home-metal-button {
+  border-color: rgb(255 255 255 / 80%);
+  background: rgb(255 255 255 / 14%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  font-weight: 700;
+}
+
+/* Shop catalogue tabs and skeletons. */
+.catalog-tabs {
+  border-bottom-color: var(--selah-silver);
+}
+.catalog-tabs__tab {
+  font-weight: 700;
+  color: #6b6970;
+}
+.catalog-tabs__tab.is-active {
+  color: var(--selah-black);
+}
+.catalog-tabs__tab.is-active::after {
+  background: var(--selah-pink);
+}
+.storefront-shell .animate-pulse,
+.storefront-shell [class*="skeleton"] {
+  background-color: var(--selah-blush);
+}
+
+/* Product detail. */
+.product-detail__price,
+.product-detail__prices {
+  color: var(--selah-black);
+  font-weight: 800;
+}
+.product-detail__sizes button {
+  border: 1px solid var(--selah-silver);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--selah-black);
+  font-weight: 600;
+}
+.product-detail__sizes button:hover {
+  border-color: var(--selah-pink);
+}
+.product-detail__sizes button.is-selected {
+  border-color: var(--selah-pink);
+  background: var(--selah-pink);
+  color: #fff;
+}
+.product-detail__accordion,
+.product-detail__shipping {
+  border-color: var(--selah-silver);
+}
+.product-detail__shipping {
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Support page cards live in support.css. */
+.cloud-accent {
+  background: linear-gradient(120deg, #f2d7e8 0%, #fff 48%, #dde0e5 100%) !important;
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.cloud-accent::before,
+.cloud-accent::after {
+  opacity: 0.18;
+}
+
+/* About page cards. */
+.storefront-shell--about [class*="card"],
+.storefront-shell--about [class*="panel"] {
+  border-radius: var(--radius-card);
+}
+
+/* Login: glass form on a silver / blush wash, pill inputs. */
+.auth-page {
+  background: linear-gradient(135deg, #fff 0%, #f2d7e8 55%, #dde0e5 100%);
+}
+.auth-card {
+  color: var(--selah-black);
+}
+.auth-card h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 112;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em;
+}
+.auth-tabs {
+  border: var(--glass-border);
+  background: rgb(255 255 255 / 55%);
+  box-shadow: var(--glass-shadow);
+}
+.auth-card input {
+  border: 1px solid var(--selah-silver);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 85%);
+  color: var(--selah-black);
+}
+.auth-card input:focus {
+  border-color: var(--selah-pink);
+  box-shadow: 0 0 0 3px rgb(232 50 145 / 16%);
+  outline: none;
+}
+.auth-card > div:not(.auth-tabs) > button {
+  border: 1px solid var(--selah-silver);
+  background: #fff !important;
+  border-color: var(--selah-silver) !important;
+  color: var(--selah-black) !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+.auth-editorial h1 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Text selection and focus use signature pink everywhere. */
+:focus-visible {
+  outline-color: var(--selah-pink);
+}
+}

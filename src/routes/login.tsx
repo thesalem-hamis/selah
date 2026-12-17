@@ -375,8 +375,36 @@ function LoginPage() {
                     disabled={busy}
                     className="selah-button flex h-14 w-full items-center justify-center border border-[#1A1A1A] bg-transparent text-[11px] font-bold uppercase tracking-[0.2em] text-[#1A1A1A] transition-colors hover:bg-[#1A1A1A] hover:text-white disabled:opacity-50"
                   >
-                    {isGoogleBusy ? "PLEASE WAIT..." : "CONTINUE WITH GOOGLE"}
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="mr-3 size-4">
+                      <path
+                        fill="#4285F4"
+                        d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.4Z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1a6.8 6.8 0 0 1-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5Z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4l3.8-3Z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 5.4c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.4 11.4 0 0 0 12 .5 11.5 11.5 0 0 0 1.8 6.8l3.8 3A6.8 6.8 0 0 1 12 5.4Z"
+                      />
+                    </svg>
+                    {isGoogleBusy ? "Please wait..." : "Continue with Google"}
                   </button>
+
+                  <p className="auth-switch">
+                    {mode === "login" ? "Don't have an account?" : "Already have an account?"}{" "}
+                    <button
+                      type="button"
+                      onClick={() => setMode(mode === "login" ? "register" : "login")}
+                    >
+                      {mode === "login" ? "Sign up" : "Sign in"}
+                    </button>
+                  </p>
                 </motion.div>
               </>
             )}

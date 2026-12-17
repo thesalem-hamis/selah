@@ -194,7 +194,9 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             </div>
           ) : results.length === 0 ? (
             <div className="py-16 text-center">
-              <p className="text-2xl font-light tracking-wide text-[#1A1A1A]">No results for "{term}"</p>
+              <p className="text-2xl font-light tracking-wide text-[#1A1A1A]">
+                No results for "{term}"
+              </p>
               <p className="mt-2 text-base text-gray-600 font-sans">
                 Try a different search term, or browse the full collection.
               </p>
