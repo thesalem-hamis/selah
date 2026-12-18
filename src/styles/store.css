@@ -14,13 +14,17 @@
 .storefront-shell--clean {
   background-image: none !important;
 }
+/* Chrome accents stay visible on shop + product pages. */
+.storefront-shell--clean .storefront-hearts {
+  display: block;
+}
 .storefront-shell--clean,
 .storefront-shell--clean .storefront-main {
-  background-color: #f7f5f2;
+  background-color: #f4f5f7;
 }
 .storefront-shell--828,
 .storefront-shell--828 .storefront-main {
-  background-color: #f1ece3;
+  background-color: #eceef1;
 }
 .storefront-hearts {
   position: absolute;

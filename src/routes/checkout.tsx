@@ -52,9 +52,24 @@ export function CheckoutPage() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const deliveryType = cart.deliveryMethod === "London Boutique Pickup" ? "pickup" : "ship";
-  const shippingMethod = cart.deliveryMethod === "Lekki Phase 1 / Island Axis" ? "lekki" : cart.deliveryMethod === "Lagos Mainland" ? "mainland" : "london";
-  const setDeliveryType = (type: "ship" | "pickup") => cart.setDeliveryMethod(type === "pickup" ? "London Boutique Pickup" : "London Standard Delivery");
-  const setShippingMethod = (method: string) => cart.setDeliveryMethod(method === "lekki" ? "Lekki Phase 1 / Island Axis" : method === "mainland" ? "Lagos Mainland" : "London Standard Delivery");
+  const shippingMethod =
+    cart.deliveryMethod === "Lekki Phase 1 / Island Axis"
+      ? "lekki"
+      : cart.deliveryMethod === "Lagos Mainland"
+        ? "mainland"
+        : "london";
+  const setDeliveryType = (type: "ship" | "pickup") =>
+    cart.setDeliveryMethod(
+      type === "pickup" ? "London Boutique Pickup" : "London Standard Delivery",
+    );
+  const setShippingMethod = (method: string) =>
+    cart.setDeliveryMethod(
+      method === "lekki"
+        ? "Lekki Phase 1 / Island Axis"
+        : method === "mainland"
+          ? "Lagos Mainland"
+          : "London Standard Delivery",
+    );
   const [paymentMethod, setPaymentMethod] = useState<"espees" | "stripe">("stripe");
   const [billingOption, setBillingOption] = useState<"same" | "different">("same");
   const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
@@ -135,8 +150,7 @@ export function CheckoutPage() {
     event.preventDefault();
     setBusy(true);
 
-    const activeAddress =
-      billingOption === "different" ? formData.billing : formData.shipping;
+    const activeAddress = billingOption === "different" ? formData.billing : formData.shipping;
 
     try {
       const order = await orderService.create({
@@ -163,12 +177,11 @@ export function CheckoutPage() {
           deliveryType === "pickup"
             ? "London Boutique Pickup"
             : shippingMethod === "london"
-            ? "London Standard Delivery"
-            : shippingMethod === "lekki"
-            ? "Lekki Phase 1 / Island Axis"
-            : "Lagos Mainland",
-        paymentMethod:
-          paymentMethod === "stripe" ? "Stripe" : "Espees Transfer",
+              ? "London Standard Delivery"
+              : shippingMethod === "lekki"
+                ? "Lekki Phase 1 / Island Axis"
+                : "Lagos Mainland",
+        paymentMethod: paymentMethod === "stripe" ? "Stripe" : "Espees Transfer",
         items: cart.items,
         subtotal: cart.subtotal,
         discount: cart.discount,
@@ -196,7 +209,8 @@ export function CheckoutPage() {
     } catch (error) {
       console.error("Checkout error:", error);
       setErrors({
-        submit: error instanceof Error ? error.message : "Failed to process order. Please try again.",
+        submit:
+          error instanceof Error ? error.message : "Failed to process order. Please try again.",
       });
     } finally {
       setBusy(false);
@@ -206,7 +220,6 @@ export function CheckoutPage() {
   return (
     <StoreLayout>
       <div className="w-full min-h-screen font-sans text-[#1A1A1A]">
-        
         {/* ================= MOBILE ORDER SUMMARY ACCORDION BAR ================= */}
         <div className="lg:hidden mt-4 border-y border-gray-200 bg-[#F5F5F5]">
           <button
@@ -217,7 +230,11 @@ export function CheckoutPage() {
             <div className="flex items-center gap-2 text-blue-600">
               <ShoppingBag className="size-4" />
               <span>{mobileSummaryOpen ? "Hide order summary" : "Show order summary"}</span>
-              {mobileSummaryOpen ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+              {mobileSummaryOpen ? (
+                <ChevronUp className="size-4" />
+              ) : (
+                <ChevronDown className="size-4" />
+              )}
             </div>
             <span className="text-base font-medium">
               {formatTotal(cart.subtotal, cart.discount, shippingCost)}
@@ -230,13 +247,19 @@ export function CheckoutPage() {
                 {cart.items.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
                     <div className="relative shrink-0 h-24 w-24 rounded border bg-white">
-                      <img src={item.image} alt={item.name} className="h-full w-full rounded-[inherit] object-contain" />
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full rounded-[inherit] object-contain"
+                      />
                       <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-gray-500 text-[9px] font-bold text-white">
                         {item.quantity}
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="text-xs font-medium text-[#1A1A1A] line-clamp-2">{item.name}</h4>
+                      <h4 className="text-xs font-medium text-[#1A1A1A] line-clamp-2">
+                        {item.name}
+                      </h4>
                       <p className="text-[11px] text-gray-500">Size: {item.size}</p>
                     </div>
                     <span className="text-xs font-medium">
@@ -252,7 +275,10 @@ export function CheckoutPage() {
                   placeholder="Discount code"
                   className="h-10 flex-1 rounded border border-gray-300 bg-white px-3 text-xs outline-none"
                 />
-                <button type="button" className="selah-button h-10 px-4 rounded border bg-gray-200 text-xs font-medium">
+                <button
+                  type="button"
+                  className="selah-button h-10 px-4 rounded border bg-gray-200 text-xs font-medium uppercase tracking-wider"
+                >
                   Apply
                 </button>
               </div>
@@ -262,7 +288,12 @@ export function CheckoutPage() {
                   <span>Subtotal</span>
                   <span>{formatPrice(cart.subtotal)}</span>
                 </div>
-                {cart.discount > 0 && <div className="flex justify-between"><span>Discount</span><span>−{formatPrice(cart.discount)}</span></div>}
+                {cart.discount > 0 && (
+                  <div className="flex justify-between">
+                    <span>Discount</span>
+                    <span>−{formatPrice(cart.discount)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span>Shipping</span>
                   <span>{shippingCost === 0 ? "Free" : formatPrice(shippingCost)}</span>
@@ -274,11 +305,9 @@ export function CheckoutPage() {
 
         {/* Full Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
-          
           {/* ================= LEFT COLUMN: FORM ================= */}
           <div className="lg:col-span-7 bg-white px-6 sm:px-12 lg:pl-20 lg:pr-14 py-12">
             <form onSubmit={handleSubmit} className="max-w-xl mx-auto lg:mx-0 space-y-10">
-              
               {/* Contact */}
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -299,7 +328,11 @@ export function CheckoutPage() {
                   <HelpCircle className="absolute right-3.5 top-3.5 size-5 text-gray-400" />
                 </div>
                 <label className="mt-2.5 flex items-center gap-2 text-xs text-gray-700 cursor-pointer">
-                  <input type="checkbox" defaultChecked className="size-4 rounded border-gray-300 accent-black" />
+                  <input
+                    type="checkbox"
+                    defaultChecked
+                    className="size-4 rounded border-gray-300 accent-black"
+                  />
                   Email me with news and offers
                 </label>
               </div>
@@ -307,14 +340,16 @@ export function CheckoutPage() {
               {/* Delivery */}
               <div>
                 <h2 className="text-xl font-medium text-[#1A1A1A] mb-4">Delivery</h2>
-                
+
                 <div className="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-lg mb-4">
                   <button
                     type="button"
                     onClick={() => setDeliveryType("ship")}
                     className={cn(
                       "flex items-center justify-center gap-2 py-2.5 text-sm font-medium rounded-md transition-all",
-                      deliveryType === "ship" ? "bg-white text-black shadow-xs" : "text-gray-600 hover:text-black"
+                      deliveryType === "ship"
+                        ? "bg-white text-black shadow-xs"
+                        : "text-gray-600 hover:text-black",
                     )}
                   >
                     <ShipIcon className="size-5" />
@@ -325,7 +360,9 @@ export function CheckoutPage() {
                     onClick={() => setDeliveryType("pickup")}
                     className={cn(
                       "flex items-center justify-center gap-2 py-2.5 text-sm font-medium rounded-md transition-all",
-                      deliveryType === "pickup" ? "bg-white text-black shadow-xs" : "text-gray-600 hover:text-black"
+                      deliveryType === "pickup"
+                        ? "bg-white text-black shadow-xs"
+                        : "text-gray-600 hover:text-black",
                     )}
                   >
                     <PickupIcon className="size-5" />
@@ -335,10 +372,16 @@ export function CheckoutPage() {
 
                 {deliveryType === "pickup" ? (
                   <div className="rounded-lg border border-gray-200 bg-gray-50 p-5 space-y-2">
-                    <p className="text-xs font-bold uppercase tracking-wider text-gray-500">London Boutique Location</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                      London Boutique Location
+                    </p>
                     <p className="text-sm font-semibold text-[#1A1A1A]">Selah Girl Society Store</p>
-                    <p className="text-sm text-gray-600">42 Carnaby Street, London W1F 7PS, United Kingdom</p>
-                    <p className="text-xs text-emerald-600 font-medium pt-1">Ready for pickup within 2 hours</p>
+                    <p className="text-sm text-gray-600">
+                      42 Carnaby Street, London W1F 7PS, United Kingdom
+                    </p>
+                    <p className="text-xs text-emerald-600 font-medium pt-1">
+                      Ready for pickup within 2 hours
+                    </p>
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -442,7 +485,7 @@ export function CheckoutPage() {
                     <label
                       className={cn(
                         "flex items-center justify-between p-4 cursor-pointer border-b border-gray-200 transition-colors",
-                        shippingMethod === "london" && "bg-blue-50/40"
+                        shippingMethod === "london" && "bg-blue-50/40",
                       )}
                     >
                       <div className="flex items-center gap-3">
@@ -454,17 +497,21 @@ export function CheckoutPage() {
                           className="size-4 accent-black"
                         />
                         <div>
-                          <p className="text-sm font-medium text-[#1A1A1A]">London & UK Standard Delivery</p>
+                          <p className="text-sm font-medium text-[#1A1A1A]">
+                            London & UK Standard Delivery
+                          </p>
                           <p className="text-xs text-gray-500">42 Carnaby Street Hub • 2–3 Days</p>
                         </div>
                       </div>
-                      <span className="text-sm font-semibold">{formatPrice(deliveryCost("London Standard Delivery", cart.subtotal)) }</span>
+                      <span className="text-sm font-semibold">
+                        {formatPrice(deliveryCost("London Standard Delivery", cart.subtotal))}
+                      </span>
                     </label>
 
                     <label
                       className={cn(
                         "flex items-center justify-between p-4 cursor-pointer border-b border-gray-200 transition-colors",
-                        shippingMethod === "lekki" && "bg-blue-50/40"
+                        shippingMethod === "lekki" && "bg-blue-50/40",
                       )}
                     >
                       <div className="flex items-center gap-3">
@@ -476,17 +523,21 @@ export function CheckoutPage() {
                           className="size-4 accent-black"
                         />
                         <div>
-                          <p className="text-sm font-medium text-[#1A1A1A]">Nigeria (Lekki, VI, Ikoyi & Island Axis)</p>
+                          <p className="text-sm font-medium text-[#1A1A1A]">
+                            Nigeria (Lekki, VI, Ikoyi & Island Axis)
+                          </p>
                           <p className="text-xs text-gray-500">Same Day Express Delivery</p>
                         </div>
                       </div>
-                      <span className="text-sm font-semibold">{formatPrice(deliveryCost("Lekki Phase 1 / Island Axis", cart.subtotal)) }</span>
+                      <span className="text-sm font-semibold">
+                        {formatPrice(deliveryCost("Lekki Phase 1 / Island Axis", cart.subtotal))}
+                      </span>
                     </label>
 
                     <label
                       className={cn(
                         "flex items-center justify-between p-4 cursor-pointer transition-colors",
-                        shippingMethod === "mainland" && "bg-blue-50/40"
+                        shippingMethod === "mainland" && "bg-blue-50/40",
                       )}
                     >
                       <div className="flex items-center gap-3">
@@ -498,11 +549,15 @@ export function CheckoutPage() {
                           className="size-4 accent-black"
                         />
                         <div>
-                          <p className="text-sm font-medium text-[#1A1A1A]">Nigeria (Lagos Mainland & Outskirts)</p>
+                          <p className="text-sm font-medium text-[#1A1A1A]">
+                            Nigeria (Lagos Mainland & Outskirts)
+                          </p>
                           <p className="text-xs text-gray-500">Same Day Express Delivery</p>
                         </div>
                       </div>
-                      <span className="text-sm font-semibold">{formatPrice(deliveryCost("Lagos Mainland", cart.subtotal)) }</span>
+                      <span className="text-sm font-semibold">
+                        {formatPrice(deliveryCost("Lagos Mainland", cart.subtotal))}
+                      </span>
                     </label>
                   </div>
                 </div>
@@ -511,15 +566,16 @@ export function CheckoutPage() {
               {/* Payment */}
               <div>
                 <h2 className="text-xl font-medium text-[#1A1A1A] mb-1">Payment</h2>
-                <p className="text-xs text-gray-500 mb-3">All transactions are secure and encrypted.</p>
+                <p className="text-xs text-gray-500 mb-3">
+                  All transactions are secure and encrypted.
+                </p>
 
                 <div className="rounded-lg border border-gray-300 bg-white overflow-hidden">
-                  
                   {/* Stripe Card */}
                   <div
                     className={cn(
                       "p-5 border-b border-gray-200 transition-colors",
-                      paymentMethod === "stripe" && "bg-blue-50/40"
+                      paymentMethod === "stripe" && "bg-blue-50/40",
                     )}
                   >
                     <label className="flex items-center justify-between cursor-pointer">
@@ -536,7 +592,11 @@ export function CheckoutPage() {
 
                       <div className="flex items-center gap-2">
                         <img src="/visa.svg" alt="Visa" className="h-6 w-auto object-contain" />
-                        <img src="/master.svg" alt="Mastercard" className="h-6 w-auto object-contain" />
+                        <img
+                          src="/master.svg"
+                          alt="Mastercard"
+                          className="h-6 w-auto object-contain"
+                        />
                       </div>
                     </label>
 
@@ -551,7 +611,7 @@ export function CheckoutPage() {
                   <div
                     className={cn(
                       "p-5 transition-colors",
-                      paymentMethod === "espees" && "bg-blue-50/40"
+                      paymentMethod === "espees" && "bg-blue-50/40",
                     )}
                   >
                     <label className="flex items-center justify-between cursor-pointer">
@@ -563,14 +623,14 @@ export function CheckoutPage() {
                           onChange={() => setPaymentMethod("espees")}
                           className="size-4 accent-black"
                         />
-                        <span className="text-base font-medium text-[#1A1A1A]">Espees Transfer</span>
+                        <span className="text-base font-medium text-[#1A1A1A]">
+                          Espees Transfer
+                        </span>
                       </div>
 
                       <img src="/espees.png" alt="Espees" className="h-7 w-auto object-contain" />
                     </label>
-
                   </div>
-
                 </div>
               </div>
 
@@ -578,7 +638,6 @@ export function CheckoutPage() {
               <div>
                 <h3 className="text-lg font-medium text-[#1A1A1A] mb-3">Billing address</h3>
                 <div className="rounded-lg border border-gray-300 bg-white overflow-hidden">
-                  
                   {/* Same as shipping option */}
                   <label className="flex items-center gap-3 p-4 border-b border-gray-200 cursor-pointer">
                     <input
@@ -601,14 +660,18 @@ export function CheckoutPage() {
                         onChange={() => setBillingOption("different")}
                         className="size-4 accent-black"
                       />
-                      <span className="text-sm font-medium text-[#1A1A1A]">Use a different billing address</span>
+                      <span className="text-sm font-medium text-[#1A1A1A]">
+                        Use a different billing address
+                      </span>
                     </label>
 
                     {/* Expandable Billing Address Form */}
                     {billingOption === "different" && (
                       <div className="p-4 pt-0 space-y-3 border-t border-gray-200 bg-gray-50/50">
                         <div className="relative pt-3">
-                          <label className="block text-[11px] text-gray-500 mb-1">Country/Region</label>
+                          <label className="block text-[11px] text-gray-500 mb-1">
+                            Country/Region
+                          </label>
                           <select
                             value={formData.billing.country}
                             onChange={(e) => updateBillingField("country", e.target.value)}
@@ -693,7 +756,6 @@ export function CheckoutPage() {
                       </div>
                     )}
                   </div>
-
                 </div>
               </div>
 
@@ -707,23 +769,33 @@ export function CheckoutPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="selah-button flex h-14 w-full items-center justify-center rounded-md bg-[#0066CC] text-base font-medium text-white shadow transition-colors hover:bg-[#0055b3] disabled:opacity-50"
+                className="selah-button flex h-14 w-full items-center justify-center rounded-md bg-[#0066CC] text-base font-medium uppercase tracking-wider text-white shadow transition-colors hover:bg-[#0055b3] disabled:opacity-50"
               >
                 {busy
                   ? "Processing..."
                   : paymentMethod === "espees"
                     ? "Continue to Espees payment"
                     : paymentMethod === "stripe"
-                    ? "Pay with Stripe"
-                    : "Pay now"}
+                      ? "Pay with Stripe"
+                      : "Pay now"}
               </button>
 
               <div className="flex flex-wrap gap-4 text-xs text-blue-600 pt-2">
-                <a href="#" className="hover:underline">Refund policy</a>
-                <a href="#" className="hover:underline">Shipping</a>
-                <a href="#" className="hover:underline">Privacy policy</a>
-                <a href="#" className="hover:underline">Terms of service</a>
-                <a href="#" className="hover:underline">Contact</a>
+                <a href="#" className="hover:underline">
+                  Refund policy
+                </a>
+                <a href="#" className="hover:underline">
+                  Shipping
+                </a>
+                <a href="#" className="hover:underline">
+                  Privacy policy
+                </a>
+                <a href="#" className="hover:underline">
+                  Terms of service
+                </a>
+                <a href="#" className="hover:underline">
+                  Contact
+                </a>
               </div>
             </form>
           </div>
@@ -731,19 +803,24 @@ export function CheckoutPage() {
           {/* ================= RIGHT COLUMN: DESKTOP ORDER SUMMARY ================= */}
           <div className="hidden lg:block lg:col-span-5 bg-[#F5F5F5] px-6 sm:px-12 lg:px-14 py-12 border-l border-gray-200">
             <div className="max-w-md mx-auto lg:mx-0 sticky top-12 space-y-6">
-              
               {/* Cart Items */}
               <div className="max-h-80 overflow-y-auto space-y-4 pr-1">
                 {cart.items.map((item) => (
                   <div key={item.id} className="flex items-center gap-4">
                     <div className="relative shrink-0 h-28 w-28 rounded-md border bg-white">
-                      <img src={item.image} alt={item.name} className="h-full w-full rounded-[inherit] object-contain" />
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full rounded-[inherit] object-contain"
+                      />
                       <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-gray-500 text-[10px] font-bold text-white shadow-xs">
                         {item.quantity}
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="text-sm font-medium text-[#1A1A1A] line-clamp-2">{item.name}</h4>
+                      <h4 className="text-sm font-medium text-[#1A1A1A] line-clamp-2">
+                        {item.name}
+                      </h4>
                       <p className="text-xs text-gray-500">Size: {item.size}</p>
                     </div>
                     <span className="text-sm font-medium text-[#1A1A1A]">
@@ -762,7 +839,7 @@ export function CheckoutPage() {
                 />
                 <button
                   type="button"
-                  className="selah-button h-11 px-5 rounded-md border border-gray-300 bg-gray-200/80 text-sm font-medium text-gray-700 hover:bg-gray-300 transition-colors"
+                  className="selah-button h-11 px-5 rounded-md border border-gray-300 bg-gray-200/80 text-sm font-medium uppercase tracking-wider text-gray-700 hover:bg-gray-300 transition-colors"
                 >
                   Apply
                 </button>
@@ -772,9 +849,7 @@ export function CheckoutPage() {
               <div className="space-y-3 pt-2 text-sm border-t border-gray-200">
                 <div className="flex justify-between text-gray-600">
                   <span>Subtotal</span>
-                  <span className="font-medium text-[#1A1A1A]">
-                    {formatPrice(cart.subtotal)}
-                  </span>
+                  <span className="font-medium text-[#1A1A1A]">{formatPrice(cart.subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-gray-600 items-center">
                   <span>Shipping</span>
@@ -784,8 +859,18 @@ export function CheckoutPage() {
                 </div>
               </div>
 
-              {cart.discount > 0 && <div className="flex justify-between text-sm"><span>Discount</span><span>−{formatPrice(cart.discount)}</span></div>}
-              {paymentMethod === "flutterwave" && currency !== "NGN" && <p className="text-xs text-gray-500">Flutterwave processes payment in NGN. Your selected currency is used to display prices.</p>}
+              {cart.discount > 0 && (
+                <div className="flex justify-between text-sm">
+                  <span>Discount</span>
+                  <span>−{formatPrice(cart.discount)}</span>
+                </div>
+              )}
+              {paymentMethod === "flutterwave" && currency !== "NGN" && (
+                <p className="text-xs text-gray-500">
+                  Flutterwave processes payment in NGN. Your selected currency is used to display
+                  prices.
+                </p>
+              )}
               {/* Total Summary */}
               <div className="flex justify-between items-center pt-4 border-t border-gray-300">
                 <span className="text-base font-medium text-[#1A1A1A]">Total</span>
@@ -795,43 +880,41 @@ export function CheckoutPage() {
                     {formatTotal(cart.subtotal, cart.discount, shippingCost)}
                   </span>
                 </div>
+              </div>
+
+              {/* Stripe with card brand SVGs from Public */}
+              <div
+                className={cn(
+                  "p-5 transition-colors",
+                  paymentMethod === "stripe" && "bg-blue-50/40",
+                )}
+              >
+                <label className="flex items-center justify-between cursor-pointer">
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="radio"
+                      name="payment"
+                      checked={paymentMethod === "stripe"}
+                      onChange={() => setPaymentMethod("stripe")}
+                      className="size-4 accent-black"
+                    />
+                    <span className="text-base font-medium text-[#1A1A1A]">Stripe Card</span>
                   </div>
 
-                  {/* Stripe with card brand SVGs from Public */}
-                  <div
-                    className={cn(
-                      "p-5 transition-colors",
-                      paymentMethod === "stripe" && "bg-blue-50/40"
-                    )}
-                  >
-                    <label className="flex items-center justify-between cursor-pointer">
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="radio"
-                          name="payment"
-                          checked={paymentMethod === "stripe"}
-                          onChange={() => setPaymentMethod("stripe")}
-                          className="size-4 accent-black"
-                        />
-                        <span className="text-base font-medium text-[#1A1A1A]">Stripe Card</span>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <img src="/visa.svg" alt="Visa" className="h-6 w-auto object-contain" />
-                        <img src="/master.svg" alt="Mastercard" className="h-6 w-auto object-contain" />
-                      </div>
-                    </label>
-
-                    {paymentMethod === "stripe" && (
-                      <div className="mt-4 p-4 bg-gray-50 rounded-md border text-center text-xs text-gray-600">
-                        You’ll be redirected to Stripe to complete your purchase securely.
-                      </div>
-                    )}
+                  <div className="flex items-center gap-2">
+                    <img src="/visa.svg" alt="Visa" className="h-6 w-auto object-contain" />
+                    <img src="/master.svg" alt="Mastercard" className="h-6 w-auto object-contain" />
                   </div>
+                </label>
 
-                </div>
+                {paymentMethod === "stripe" && (
+                  <div className="mt-4 p-4 bg-gray-50 rounded-md border text-center text-xs text-gray-600">
+                    You’ll be redirected to Stripe to complete your purchase securely.
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
-
         </div>
       </div>
     </StoreLayout>

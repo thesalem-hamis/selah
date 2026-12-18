@@ -1,0 +1,134 @@
+.selah-hero {
+  position: relative;
+  height: 78svh;
+  min-height: 480px;
+  max-height: 760px;
+  margin: 0 12px 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #222124;
+  color: #fff;
+}
+
+.selah-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus-mobile);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.selah-hero__image.is-active {
+  opacity: 1;
+}
+
+/* Just enough shade for the white navigation and copy. */
+.selah-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    /* A light, even tint over the whole photo. */
+    linear-gradient(rgb(20 20 24 / 14%), rgb(20 20 24 / 14%)),
+    linear-gradient(180deg, rgb(0 0 0 / 46%), rgb(0 0 0 / 18%) 16%, transparent 30%),
+    linear-gradient(0deg, rgb(0 0 0 / 52%), transparent 34%);
+}
+
+.selah-hero__copy {
+  position: absolute;
+  bottom: 52px;
+  left: 20px;
+}
+
+.selah-hero__dots {
+  position: absolute;
+  bottom: 4px;
+  left: 16px;
+  display: flex;
+}
+
+/* 2px bar inside a 44px tap target. */
+.selah-hero__dots button {
+  display: grid;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  padding: 0 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.selah-hero__dots button::after {
+  width: 20px;
+  height: 2px;
+  background: rgb(197 198 203 / 75%);
+  content: "";
+  transition:
+    width 250ms ease,
+    background-color 250ms ease;
+}
+
+.selah-hero__dots button[aria-current="true"]::after {
+  width: 36px;
+  background: var(--selah-pink);
+}
+
+@media (min-width: 768px) {
+  .selah-hero {
+    height: calc(100svh - var(--selah-hero-offset) - 24px);
+    min-height: 560px;
+    max-height: 900px;
+    margin: 0 2.2vw 18px;
+    border-radius: 16px;
+  }
+
+  .selah-hero__image {
+    object-position: var(--focus-desktop);
+  }
+
+  .selah-hero__copy {
+    bottom: 36px;
+    left: 24px;
+  }
+
+  .selah-hero__dots {
+    right: 24px;
+    bottom: 36px;
+    left: auto;
+  }
+
+  /* Slightly taller strip on larger screens */
+  html body .selah-hero::before {
+    height: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selah-hero * {
+    transition: none !important;
+  }
+}
+
+/* Small dark glass strip across the top of the home hero so the white nav icons pop.
+   No blur: a thin, slightly dark translucent pane with a faint highlight edge. */
+html body .selah-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  height: 72px;
+  pointer-events: none;
+  background:
+    /* faint glass sheen along the top edge */
+    linear-gradient(180deg, rgb(255 255 255 / 8%) 0%, rgb(255 255 255 / 0%) 40%),
+    /* slightly dark tint that fades out downward */
+    linear-gradient(
+      180deg,
+      rgb(14 12 16 / 42%) 0%,
+      rgb(14 12 16 / 26%) 60%,
+      rgb(14 12 16 / 0%) 100%
+    );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+}

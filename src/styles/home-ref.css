@@ -1,0 +1,279 @@
+/* Home page, matched to the reference board. Loaded after home.css. */
+
+/* Hero copy */
+.selah-hero__copy {
+  right: 20px;
+  bottom: auto;
+  left: 20px;
+  top: 50%;
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+  transform: translateY(-34%);
+}
+.selah-hero__kicker {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 88%);
+}
+.selah-hero__title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.2rem, 7vw, 4.6rem);
+  line-height: 1.02;
+}
+.selah-hero__title em {
+  color: var(--selah-pink);
+  font-style: italic;
+  font-weight: 800;
+}
+.selah-hero__copy .home-metal-button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 999px;
+  padding: 12px 26px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.selah-hero__copy .home-metal-button:hover {
+  background: #fff;
+  color: var(--selah-black);
+}
+@media (min-width: 768px) {
+  .selah-hero__copy {
+    right: auto;
+    left: clamp(32px, 5vw, 80px);
+    top: auto;
+    bottom: clamp(60px, 14vh, 140px);
+    transform: none;
+  }
+}
+
+/* Collections */
+.home-collections.collection-feature {
+  padding-top: 8px;
+}
+.collection-feature__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 18px;
+  color: var(--selah-black);
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  font-variation-settings: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.collection-feature__grid {
+  gap: clamp(10px, 1.6vw, 22px);
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* The card carries a thin glass border.
+   The image, overlay and copy sit inside it, so nothing is drawn over the photo.
+   The card background is a faint translucent tint, so the thin border reads as glass. */
+.collection-feature__panel {
+  box-sizing: border-box;
+  align-items: flex-end;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  border: 1.5px solid rgb(255 255 255 / 38%);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 14%);
+  box-shadow: 0 24px 44px -28px rgb(34 33 36 / 40%);
+  transition:
+    border-color 400ms ease,
+    box-shadow 400ms ease;
+}
+@media (hover: hover) {
+  .collection-feature__panel:hover {
+    border-color: rgb(255 255 255 / 60%);
+    box-shadow: 0 28px 50px -28px rgb(34 33 36 / 48%);
+  }
+}
+
+/* Image: smooth zoom on hover (only on devices that can hover). */
+.collection-feature__panel > img {
+  transition: transform 900ms cubic-bezier(0.2, 0.65, 0.25, 1);
+  will-change: transform;
+}
+@media (hover: hover) {
+  .collection-feature__panel:hover > img {
+    transform: scale(1.06);
+  }
+}
+
+/* Dark overlay over the whole card:
+   1) a soft, even tint across the photo
+   2) a gentle gradient that deepens toward the bottom, where the copy sits */
+.collection-feature__shade {
+  background:
+    linear-gradient(rgb(14 12 16 / 10%), rgb(14 12 16 / 10%)),
+    linear-gradient(
+      180deg,
+      rgb(14 12 16 / 0%) 0%,
+      rgb(14 12 16 / 12%) 45%,
+      rgb(14 12 16 / 46%) 100%
+    );
+}
+
+/* Small dark glass pane behind the card copy.
+   No blur, slightly dark and translucent, with a faint sheen.
+   It sits above the photo and shade, below the text. */
+.collection-feature__panel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  height: clamp(150px, 46%, 240px);
+  pointer-events: none;
+  background:
+    /* faint glass sheen near the top edge of the pane */
+    linear-gradient(0deg, rgb(255 255 255 / 0%) 60%, rgb(255 255 255 / 7%) 100%),
+    /* slightly dark tint that fades out upward */
+    linear-gradient(
+      0deg,
+      rgb(14 12 16 / 30%) 0%,
+      rgb(14 12 16 / 16%) 60%,
+      rgb(14 12 16 / 0%) 100%
+    );
+}
+
+.collection-feature__copy {
+  display: grid;
+  gap: 2px;
+  padding: clamp(16px, 2vw, 28px);
+}
+.collection-feature__copy h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1;
+  text-transform: none;
+}
+.collection-feature__copy p {
+  margin: 2px 0 14px;
+  color: rgb(255 255 255 / 85%);
+  font-size: clamp(12px, 1vw, 15px);
+}
+.collection-feature__link {
+  justify-self: start;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: rgb(255 255 255 / 14%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.collection-feature__link:hover {
+  background: var(--selah-pink);
+  border-color: var(--selah-pink);
+}
+@media (max-width: 767px) {
+  .collection-feature__grid {
+    gap: 12px;
+  }
+  .collection-feature__panel {
+    aspect-ratio: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-feature__panel,
+  .collection-feature__panel > img,
+  .collection-feature__panel:hover > img {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* About / Pakistan story panel */
+.home-purpose {
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 28px;
+  background: linear-gradient(150deg, #fff, #eceef1);
+  box-shadow: inset 0 1px 1px #fff, 0 30px 60px -40px rgb(34 33 36 / 35%);
+}
+.home-purpose-copy {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgb(242 215 232 / 90%), transparent 46%),
+    transparent;
+}
+.home-purpose-copy h2 {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+}
+.home-purpose-image {
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.home-purpose-image img {
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+  border: 8px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 24px 44px -20px rgb(34 33 36 / 45%);
+  transform: rotate(2.5deg);
+  object-position: center;
+}
+.home-purpose-image img:nth-child(odd) {
+  transform: rotate(-2.5deg);
+}
+.home-purpose-tabs button[aria-pressed="true"] {
+  color: var(--selah-black);
+}
+.home-purpose .home-outline-button {
+  background: var(--selah-pink);
+}
+
+/* Mobile fixes */
+@media (max-width: 767px) {
+  .selah-hero__copy {
+    top: auto;
+    bottom: 56px;
+    transform: none;
+    gap: 10px;
+  }
+  .selah-hero__title {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    text-shadow: 0 2px 18px rgb(34 33 36 / 45%);
+  }
+  .collection-feature__grid {
+    overflow-x: auto;
+    gap: 12px;
+  }
+  .collection-feature__panel {
+    flex: 0 0 100%;
+    aspect-ratio: 0.95;
+  }
+}
+
+.selah-hero__copy .home-metal-button {
+  background-image: none;
+  background-color: rgb(255 255 255 / 12%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  min-height: 0;
+}
