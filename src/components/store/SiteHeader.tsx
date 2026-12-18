@@ -4,7 +4,9 @@
 // import { useCart } from "@/context/CartContext";
 // import { CurrencyPicker } from "./CurrencyPicker";
 // import { SidebarNav } from "./SidebarNav";
+// import { AnnouncementSlider } from "./AnnouncementSlider";
 // import { MenuIcon, SearchIcon, BagIcon } from "./Icons";
+// import { MenuMark, BagMark } from "./CompactIcons";
 // import "@/styles/header.css";
 
 // interface SiteHeaderProps {
@@ -17,18 +19,43 @@
 //   const [menuOpen, setMenuOpen] = useState(false);
 //   const [bump, setBump] = useState(false);
 //   const menuButtonRef = useRef<HTMLButtonElement>(null);
+//   const headerRef = useRef<HTMLElement>(null);
+//   // Every page except the home page uses the compact bar (menu, logo, currency, cart)
+//   // with the announcement strip on top.
+//   const isCompact = pathname !== "/";
 
 //   useEffect(() => {
 //     setMenuOpen(false);
 //   }, [pathname]);
 
+//   // Keep the sticky collection bar exactly below the header, whatever its height.
+//   useEffect(() => {
+//     const node = headerRef.current;
+//     if (!isCompact || !node) return;
+//     const root = document.documentElement;
+//     const main = document.querySelector<HTMLElement>(".storefront-main");
+//     const sync = () => {
+//       const bottom = Math.ceil(node.getBoundingClientRect().bottom);
+//       root.style.setProperty("--selah-head-h", `${bottom}px`);
+//       if (main) main.style.paddingTop = `${bottom}px`;
+//     };
+//     sync();
+//     const observer = new ResizeObserver(sync);
+//     observer.observe(node);
+//     return () => {
+//       observer.disconnect();
+//       root.style.removeProperty("--selah-head-h");
+//       if (main) main.style.removeProperty("padding-top");
+//     };
+//   }, [isCompact]);
+
 //   // The drawer does not exist on desktop, so close it if the window grows.
 //   useEffect(() => {
 //     const desktop = window.matchMedia("(min-width: 1024px)");
-//     const onChange = () => desktop.matches && setMenuOpen(false);
+//     const onChange = () => desktop.matches && !isCompact && setMenuOpen(false);
 //     desktop.addEventListener("change", onChange);
 //     return () => desktop.removeEventListener("change", onChange);
-//   }, []);
+//   }, [isCompact]);
 
 //   useEffect(() => {
 //     if (count === 0) return;
@@ -47,7 +74,11 @@
 
 //   return (
 //     <>
-//       <header className={`selah-header ${isHome ? "is-home" : "is-solid"}`}>
+//       <header
+//         ref={headerRef}
+//         className={`selah-header ${isHome ? "is-home" : "is-solid"}${isCompact ? " selah-header--compact" : ""}`}
+//       >
+//         {isCompact && <AnnouncementSlider />}
 //         <div className="selah-header__row">
 //           <div className="selah-header__start">
 //             <button
@@ -59,7 +90,11 @@
 //               aria-expanded={menuOpen}
 //               aria-controls="store-menu"
 //             >
-//               <MenuIcon className="selah-header__icon" />
+//               {isCompact ? (
+//                 <MenuMark className="selah-header__icon selah-header__icon--mark" />
+//               ) : (
+//                 <MenuIcon className="selah-header__icon" />
+//               )}
 //             </button>
 
 //             <nav aria-label="Main navigation" className="selah-header__nav">
@@ -114,7 +149,13 @@
 //               aria-label={`Cart, ${count} items`}
 //               className="selah-header__action"
 //             >
-//               <BagIcon className={`selah-header__icon${bump ? " is-bumping" : ""}`} />
+//               {isCompact ? (
+//                 <BagMark
+//                   className={`selah-header__icon selah-header__icon--mark${bump ? " is-bumping" : ""}`}
+//                 />
+//               ) : (
+//                 <BagIcon className={`selah-header__icon${bump ? " is-bumping" : ""}`} />
+//               )}
 //               <span className="selah-nav-link">Cart</span>
 //               {count > 0 && (
 //                 <span
@@ -130,7 +171,7 @@
 //       </header>
 
 //       {/* Outside <header> so its blur and transform can't clip the fixed drawer. */}
-//       <SidebarNav isOpen={menuOpen} onClose={closeMenu} />
+//       <SidebarNav isOpen={menuOpen} onClose={closeMenu} onSearch={onSearch} />
 //     </>
 //   );
 // }
@@ -141,7 +182,9 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { CurrencyPicker } from "./CurrencyPicker";
 import { SidebarNav } from "./SidebarNav";
-import { MenuIcon, SearchIcon, BagIcon } from "./Icons";
+import { AnnouncementSlider } from "./AnnouncementSlider";
+import { SearchIcon } from "./Icons";
+import { MenuMark, BagMark } from "./CompactIcons";
 import "@/styles/header.css";
 
 interface SiteHeaderProps {
@@ -154,18 +197,43 @@ export function SiteHeader({ onSearch }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bump, setBump] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  // Every page except the home page uses the compact bar (menu, logo, currency, cart)
+  // with the announcement strip on top.
+  const isCompact = pathname !== "/";
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 
+  // Keep the sticky collection bar exactly below the header, whatever its height.
+  useEffect(() => {
+    const node = headerRef.current;
+    if (!isCompact || !node) return;
+    const root = document.documentElement;
+    const main = document.querySelector<HTMLElement>(".storefront-main");
+    const sync = () => {
+      const bottom = Math.ceil(node.getBoundingClientRect().bottom);
+      root.style.setProperty("--selah-head-h", `${bottom}px`);
+      if (main) main.style.paddingTop = `${bottom}px`;
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--selah-head-h");
+      if (main) main.style.removeProperty("padding-top");
+    };
+  }, [isCompact]);
+
   // The drawer does not exist on desktop, so close it if the window grows.
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const onChange = () => desktop.matches && setMenuOpen(false);
+    const onChange = () => desktop.matches && !isCompact && setMenuOpen(false);
     desktop.addEventListener("change", onChange);
     return () => desktop.removeEventListener("change", onChange);
-  }, []);
+  }, [isCompact]);
 
   useEffect(() => {
     if (count === 0) return;
@@ -184,7 +252,11 @@ export function SiteHeader({ onSearch }: SiteHeaderProps) {
 
   return (
     <>
-      <header className={`selah-header ${isHome ? "is-home" : "is-solid"}`}>
+      <header
+        ref={headerRef}
+        className={`selah-header ${isHome ? "is-home" : "is-solid"}${isCompact ? " selah-header--compact" : ""}`}
+      >
+        {isCompact && <AnnouncementSlider />}
         <div className="selah-header__row">
           <div className="selah-header__start">
             <button
@@ -196,7 +268,7 @@ export function SiteHeader({ onSearch }: SiteHeaderProps) {
               aria-expanded={menuOpen}
               aria-controls="store-menu"
             >
-              <MenuIcon className="selah-header__icon" />
+              <MenuMark className="selah-header__icon selah-header__icon--mark" />
             </button>
 
             <nav aria-label="Main navigation" className="selah-header__nav">
@@ -251,7 +323,9 @@ export function SiteHeader({ onSearch }: SiteHeaderProps) {
               aria-label={`Cart, ${count} items`}
               className="selah-header__action"
             >
-              <BagIcon className={`selah-header__icon${bump ? " is-bumping" : ""}`} />
+              <BagMark
+                className={`selah-header__icon selah-header__icon--mark${bump ? " is-bumping" : ""}`}
+              />
               <span className="selah-nav-link">Cart</span>
               {count > 0 && (
                 <span

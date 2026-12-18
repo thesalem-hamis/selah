@@ -1,5 +1,6 @@
 // import { useEffect, useMemo, useState } from "react";
 // import { useQuery } from "@tanstack/react-query";
+// import { LayoutGroup, motion } from "framer-motion";
 // import { SlidersHorizontal, PackageSearch } from "lucide-react";
 // import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 // import { FilterPanel } from "./FilterPanel";
@@ -142,25 +143,30 @@
 //     >
 //       {!baseFilters?.category && (
 //         <header className="catalog-hero">
-//           <ChromeOrnament variant="star" className="catalog-hero__star" />
+//           {/* <ChromeOrnament variant="star" className="catalog-hero__star" /> */}
 //           {/* <h1>Our Collection.</h1> */}
 //         </header>
 //       )}
 //       {!baseFilters?.category && (
 //         <div className="catalog-bar">
 //           <nav className="catalog-tabs overflow-x-auto" role="tablist" aria-label="Shop categories">
-//             {tabs.map((tab) => (
-//               <button
-//                 key={tab.id}
-//                 type="button"
-//                 role="tab"
-//                 aria-selected={activeTab === tab.id}
-//                 className={`catalog-tabs__tab${activeTab === tab.id ? " is-active" : ""}`}
-//                 onClick={() => setActiveTab(tab.id)}
-//               >
-//                 {tab.label}
-//               </button>
-//             ))}
+//             <LayoutGroup id="catalog-tabs">
+//               {tabs.map((tab) => (
+//                 <button
+//                   key={tab.id}
+//                   type="button"
+//                   role="tab"
+//                   aria-selected={activeTab === tab.id}
+//                   className={`catalog-tabs__tab${activeTab === tab.id ? " is-active" : ""}`}
+//                   onClick={() => setActiveTab(tab.id)}
+//                 >
+//                   {tab.label}
+//                   {activeTab === tab.id && (
+//                     <motion.span layoutId="catalog-tab-line" className="catalog-tabs__indicator" />
+//                   )}
+//                 </button>
+//               ))}
+//             </LayoutGroup>
 //           </nav>
 //           <div className="catalog-view" role="group" aria-label="Products per row">
 //             <div className="catalog-view__set catalog-view__set--mobile">
@@ -256,13 +262,12 @@
 //   );
 // }
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LayoutGroup, motion } from "framer-motion";
 import { SlidersHorizontal, PackageSearch } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { FilterPanel } from "./FilterPanel";
-import { ChromeOrnament } from "./ChromeOrnament";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { EmptyState, ErrorState } from "@/components/shared/states";
 import { productService } from "@/services/productService";
@@ -332,6 +337,31 @@ export function CatalogPage({
 
   useEffect(() => setActiveTab(collectionFromUrl), [collectionFromUrl, navigationKey]);
 
+  // Keep the page and the sticky category bar exactly below the fixed header,
+  // whatever height the header (and its announcement strip) ends up with.
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(".selah-header");
+    const main = pageRef.current?.closest<HTMLElement>(".storefront-main");
+    if (!header) return;
+    const root = document.documentElement;
+    const sync = () => {
+      const bottom = Math.ceil(header.getBoundingClientRect().bottom);
+      root.style.setProperty("--selah-head-h", `${bottom}px`);
+      if (main) main.style.paddingTop = `${bottom}px`;
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(header);
+    window.addEventListener("resize", sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", sync);
+      root.style.removeProperty("--selah-head-h");
+      if (main) main.style.removeProperty("padding-top");
+    };
+  }, []);
+
   const merged = useMemo<ProductFilters>(
     () => ({ ...filters, ...baseFilters }),
     [filters, baseFilters],
@@ -396,72 +426,71 @@ export function CatalogPage({
   ].reduce<number>((sum, value) => sum + (value ?? 0), 0);
 
   return (
-    <div
-      className={`catalog-page mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 md:py-12 lg:px-8${is828Selection ? " catalog-page--828" : ""}`}
-    >
+    <div ref={pageRef}>
       {!baseFilters?.category && (
-        <header className="catalog-hero">
-          {/* <ChromeOrnament variant="star" className="catalog-hero__star" /> */}
-          {/* <h1>Our Collection.</h1> */}
-        </header>
-      )}
-      {!baseFilters?.category && (
-        <div className="catalog-bar">
-          <nav className="catalog-tabs overflow-x-auto" role="tablist" aria-label="Shop categories">
-            <LayoutGroup id="catalog-tabs">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  className={`catalog-tabs__tab${activeTab === tab.id ? " is-active" : ""}`}
-                  onClick={() => setActiveTab(tab.id)}
-                >
-                  {tab.label}
-                  {activeTab === tab.id && (
-                    <motion.span layoutId="catalog-tab-line" className="catalog-tabs__indicator" />
-                  )}
-                </button>
-              ))}
-            </LayoutGroup>
-          </nav>
-          <div className="catalog-view" role="group" aria-label="Products per row">
-            <div className="catalog-view__set catalog-view__set--mobile">
-              {[1, 2].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-label={`${n} per row`}
-                  aria-pressed={mobileCols === n}
-                  onClick={() => setMobileCols(n)}
-                >
-                  <GridGlyph cols={n} />
-                </button>
-              ))}
-            </div>
-            <div className="catalog-view__set catalog-view__set--desktop">
-              {[2, 3, 4].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-label={`${n} per row`}
-                  aria-pressed={desktopCols === n}
-                  onClick={() => setDesktopCols(n)}
-                >
-                  <GridGlyph cols={n} />
-                </button>
-              ))}
+        <div className="catalog-bar-wrap">
+          <div className="catalog-bar">
+            <nav
+              className="catalog-tabs overflow-x-auto"
+              role="tablist"
+              aria-label="Shop categories"
+            >
+              <LayoutGroup id="catalog-tabs">
+                {tabs.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab.id}
+                    className={`catalog-tabs__tab${activeTab === tab.id ? " is-active" : ""}`}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    {tab.label}
+                    {activeTab === tab.id && (
+                      <motion.span
+                        layoutId="catalog-tab-line"
+                        className="catalog-tabs__indicator"
+                      />
+                    )}
+                  </button>
+                ))}
+              </LayoutGroup>
+            </nav>
+            <div className="catalog-view" role="group" aria-label="Products per row">
+              <div className="catalog-view__set catalog-view__set--mobile">
+                {[1, 2].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-label={`${n} per row`}
+                    aria-pressed={mobileCols === n}
+                    onClick={() => setMobileCols(n)}
+                  >
+                    <GridGlyph cols={n} />
+                  </button>
+                ))}
+              </div>
+              <div className="catalog-view__set catalog-view__set--desktop">
+                {[2, 3].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-label={`${n} per row`}
+                    aria-pressed={desktopCols === n}
+                    onClick={() => setDesktopCols(n)}
+                  >
+                    <GridGlyph cols={n} />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-          <span className="catalog-count" aria-live="polite">
-            {query.isLoading
-              ? ""
-              : `${visibleProducts.length} ${visibleProducts.length === 1 ? "product" : "products"}`}
-          </span>
         </div>
       )}
-      {/* <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-8 text-[12px]">
+      <div
+        className={`catalog-page mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 md:py-12 lg:px-8${is828Selection ? " catalog-page--828" : ""}`}
+      >
+        {/* <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4 mb-8 text-[12px]">
         <div className="font-medium text-[#1A1A1A]">
           {title} {!baseFilters?.category && "+"}
         </div>
@@ -494,27 +523,28 @@ export function CatalogPage({
         </div>
       </div> */}
 
-      <div>
-        {query.isError ? (
-          <ErrorState onRetry={() => void query.refetch()} />
-        ) : !query.isLoading && visibleProducts.length === 0 ? (
-          <EmptyState
-            icon={PackageSearch}
-            title="Nothing matches those filters"
-            description="Try widening your price range or clearing a filter or two."
-            actionLabel="Clear filters"
-            onAction={reset}
-          />
-        ) : (
-          <ProductGrid
-            products={visibleProducts}
-            reviews={reviewsQuery.data ?? {}}
-            loading={query.isLoading || reviewsQuery.isLoading}
-            columns={3}
-            viewMode={viewMode}
-            gridCols={{ mobile: mobileCols, desktop: desktopCols }}
-          />
-        )}
+        <div>
+          {query.isError ? (
+            <ErrorState onRetry={() => void query.refetch()} />
+          ) : !query.isLoading && visibleProducts.length === 0 ? (
+            <EmptyState
+              icon={PackageSearch}
+              title="Nothing matches those filters"
+              description="Try widening your price range or clearing a filter or two."
+              actionLabel="Clear filters"
+              onAction={reset}
+            />
+          ) : (
+            <ProductGrid
+              products={visibleProducts}
+              reviews={reviewsQuery.data ?? {}}
+              loading={query.isLoading || reviewsQuery.isLoading}
+              columns={3}
+              viewMode={viewMode}
+              gridCols={{ mobile: mobileCols, desktop: desktopCols }}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

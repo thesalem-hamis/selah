@@ -289,7 +289,7 @@
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Plus, ShoppingBag } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShoppingBag } from "lucide-react";
 import { StoreLayout } from "@/components/store/StoreLayout";
 import { AnnouncementSlider } from "@/components/store/AnnouncementSlider";
 import { ChromeOrnament } from "@/components/store/ChromeOrnament";
@@ -314,21 +314,21 @@ export const Route = createFileRoute("/")({
 const collections = [
   {
     eyebrow: "Core basics // the everyday edit",
-    title: "White Baby Tees",
-    description: "Timeless Essentials",
-    image: "/selah15.png",
-    imageAlt: "Selah Girl Society white baby tee outside a fruit shop",
+    title: "The White Baby Tees",
+    description: "A little reminder of what matters, made for every day.",
+    image: "/babytee.png",
+    imageAlt: "Selah Girl Society white baby tee",
     href: "/shop?collection=white-baby-tees",
-    action: "Shop now",
+    action: "Shop the tees",
   },
   {
     eyebrow: "limited edition // Romans 8:28",
-    title: "828",
-    description: "The Edition",
-    image: "/828girls.png",
-    imageAlt: "Selah Girl Society café lookbook",
+    title: "The 828 Collection Drop",
+    description: "Wear the promise. A considered collaboration with Saint Angelo.",
+    image: "/8281.png",
+    imageAlt: "The 828 Collection Drop by Selah Girl Society",
     href: "/shop?collection=828-series",
-    action: "Shop now",
+    action: "Discover the drop",
   },
 ];
 
@@ -507,15 +507,16 @@ function HomeCollections() {
       className="home-collections collection-feature"
       aria-label="Shop the Selah collections"
     >
-      {/* <h2 className="collection-feature__label">
-        Our Collection <Plus aria-hidden="true" className="size-3.5" />
-      </h2> */}
+      <h2 className="collection-feature__label">
+        <ChromeOrnament variant="chrome1" className="chrome-ornament--label" />
+      </h2>
       <div className="collection-feature__grid" ref={gridRef}>
         {collections.map((item) => (
           <article key={item.title} className="collection-feature__panel">
             <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
             <div className="collection-feature__shade" />
             <div className="collection-feature__copy">
+              <span className="collection-feature__eyebrow">{item.eyebrow}</span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               <Link to={item.href} className="collection-feature__link">

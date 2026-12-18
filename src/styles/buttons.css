@@ -65,3 +65,173 @@
   }
 }
 
+/* ───────────────────────────────────────────────────────────
+   Hover fill-wipe for every button.
+   · Pink buttons drain to transparent (pink outline + text) on hover.
+   · Transparent buttons fill pink from the bottom up on hover.
+   ─────────────────────────────────────────────────────────── */
+:root {
+  --btn-pink: #e83291;
+  --btn-wipe: 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pink at rest → transparent on hover */
+html body .selah-button:not(.selah-button--outline),
+html body .rw-btn--primary,
+html body .lg-btn--primary {
+  background-color: transparent !important;
+  background-image: linear-gradient(var(--btn-pink), var(--btn-pink)) !important;
+  background-repeat: no-repeat !important;
+  background-position: top center !important;
+  background-size: 100% 100% !important;
+  border: 1px solid var(--btn-pink) !important;
+  color: #fff !important;
+  transition:
+    background-size var(--btn-wipe),
+    color var(--btn-wipe),
+    border-color var(--btn-wipe) !important;
+}
+html body .selah-button:not(.selah-button--outline):not(:disabled):not([aria-disabled="true"]):hover,
+html body .rw-btn--primary:not(:disabled):hover,
+html body .lg-btn--primary:not(:disabled):hover {
+  background-color: transparent !important;
+  background-size: 100% 0% !important;
+  border-color: var(--btn-pink) !important;
+  color: var(--btn-pink) !important;
+  transform: none;
+}
+
+/* Transparent at rest → pink on hover */
+html body .selah-button.selah-button--outline,
+html body .rw-btn--outline,
+html body .lg-btn--ghost,
+html body .search-btn,
+html body .selah-mobile-menu__shop-all,
+html body .home-metal-button,
+html body .about-pill:not(.selah-button),
+html body .home-outline-button:not(.selah-button) {
+  background-color: transparent !important;
+  background-image: linear-gradient(var(--btn-pink), var(--btn-pink)) !important;
+  background-repeat: no-repeat !important;
+  background-position: bottom center !important;
+  background-size: 100% 0% !important;
+  transition:
+    background-size var(--btn-wipe),
+    color var(--btn-wipe),
+    border-color var(--btn-wipe) !important;
+}
+html body .selah-button.selah-button--outline:not(:disabled):not([aria-disabled="true"]):hover,
+html body .rw-btn--outline:not(:disabled):hover,
+html body .lg-btn--ghost:not(:disabled):hover,
+html body .search-btn:hover,
+html body .selah-mobile-menu__shop-all:hover,
+html body .selah-mobile-menu__shop-all:active,
+html body .home-metal-button:hover,
+html body .about-pill:not(.selah-button):hover,
+html body .home-outline-button:not(.selah-button):hover {
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border-color: var(--btn-pink) !important;
+  color: #fff !important;
+}
+
+/* Hero button keeps its frosted glass at rest, and is a touch taller */
+html body .selah-hero__copy .home-metal-button {
+  background-color: rgb(255 255 255 / 12%) !important;
+  padding-top: 17px !important;
+  padding-bottom: 17px !important;
+  min-height: 54px !important;
+}
+html body .selah-hero__copy .home-metal-button:hover {
+  background-color: rgb(255 255 255 / 12%) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .selah-button,
+  html body .rw-btn,
+  html body .lg-btn,
+  html body .search-btn,
+  html body .home-metal-button,
+  html body .about-pill {
+    transition: none !important;
+  }
+}
+
+/* ── Same wipe on: product page "Add to bag", card "Quick add", collection tile links ── */
+html body .pd__add {
+  background-color: transparent !important;
+  background-image: linear-gradient(var(--btn-pink), var(--btn-pink)) !important;
+  background-repeat: no-repeat !important;
+  background-position: top center !important;
+  background-size: 100% 100% !important;
+  border: 1px solid var(--btn-pink) !important;
+  color: #fff !important;
+  transition:
+    background-size var(--btn-wipe),
+    color var(--btn-wipe),
+    border-color var(--btn-wipe) !important;
+}
+html body .pd__add:not(:disabled):hover {
+  background-color: transparent !important;
+  background-size: 100% 0% !important;
+  color: var(--btn-pink) !important;
+}
+
+/* Quick add: only its own hover triggers the fill (not the whole card) */
+html body .product-card .product-card__quick,
+html body .product-card:hover .product-card__quick,
+html body .product-card:focus-within .product-card__quick {
+  border-color: #9a98a0 !important;
+  background-color: rgb(255 255 255 / 40%) !important;
+  background-image: linear-gradient(var(--btn-pink), var(--btn-pink)) !important;
+  background-repeat: no-repeat !important;
+  background-position: bottom center !important;
+  background-size: 100% 0% !important;
+  color: var(--selah-black) !important;
+  transition:
+    background-size var(--btn-wipe),
+    color var(--btn-wipe),
+    border-color var(--btn-wipe) !important;
+}
+/* Card hover keeps the light pink state it had before */
+html body .product-card:hover .product-card__quick,
+html body .product-card:focus-within .product-card__quick {
+  border-color: var(--btn-pink) !important;
+  background-color: var(--selah-blush, #f2d7e8) !important;
+  color: var(--btn-pink) !important;
+}
+html body .product-card .product-card__quick:hover,
+html body .product-card:hover .product-card__quick:hover,
+html body .product-card .product-card__quick:active {
+  border-color: var(--btn-pink) !important;
+  background-size: 100% 100% !important;
+  color: #fff !important;
+}
+
+/* Collection tile links (Shop the tees / Discover the drop) */
+html body .collection-feature__link {
+  background-color: transparent !important;
+  background-image: linear-gradient(var(--btn-pink), var(--btn-pink)) !important;
+  background-repeat: no-repeat !important;
+  background-position: bottom center !important;
+  background-size: 100% 0% !important;
+  transition:
+    background-size var(--btn-wipe),
+    color var(--btn-wipe),
+    border-color var(--btn-wipe) !important;
+}
+html body .collection-feature__link:hover,
+html body .collection-feature__link:focus-visible {
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  border-color: var(--btn-pink) !important;
+  color: #fff !important;
+}
+
+/* Collection tile links: a little taller */
+html body .collection-feature__link {
+  min-height: 46px !important;
+  padding: 13px 24px !important;
+}
+
+/* change  this too*/

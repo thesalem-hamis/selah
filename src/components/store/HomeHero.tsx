@@ -191,7 +191,7 @@ import "@/styles/hero.css";
 
 // `focus` keeps the face and T-shirt print in frame when the photo is cropped.
 const slides = [
-  { src: "/selah10.png", focus: { mobile: "50% 40%", desktop: "50% 31%" } },
+  { src: "/selah10.png", focus: { mobile: "50% 40%", desktop: "50% 39%" } },
   { src: "/selah11.png", focus: { mobile: "50% 50%", desktop: "50% 25%" } },
   { src: "/selah12.png", focus: { mobile: "46% 50%", desktop: "50% 40%" } },
 ];
@@ -255,10 +255,10 @@ export function HomeHero() {
       <div className="selah-hero__copy">
         <Link to="/shop" className="home-metal-button">
           shop Selah
-          {/* <ChromeOrnament
+          <ChromeOrnament
             variant="star"
             className="chrome-button-mark chrome-button-mark--top-right"
-          /> */}
+          />
         </Link>
       </div>
 
