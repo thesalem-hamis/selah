@@ -289,11 +289,12 @@
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, ShoppingBag } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { StoreLayout } from "@/components/store/StoreLayout";
 import { AnnouncementSlider } from "@/components/store/AnnouncementSlider";
 import { ChromeOrnament } from "@/components/store/ChromeOrnament";
 import { HomeHero } from "@/components/store/HomeHero";
+import { PakistanFeature } from "@/components/store/PakistanFeature";
 import "@/styles/home.css";
 import "@/styles/home-ref.css";
 
@@ -316,8 +317,8 @@ const collections = [
     eyebrow: "Core basics // the everyday edit",
     title: "The White Baby Tees",
     description: "A little reminder of what matters, made for every day.",
-    image: "/babytee.png",
-    imageAlt: "Selah Girl Society white baby tee",
+    image: "/selah15.png",
+    imageAlt: "Selah Girl Society white baby tee outside a fruit shop",
     href: "/shop?collection=white-baby-tees",
     action: "Shop the tees",
   },
@@ -325,8 +326,8 @@ const collections = [
     eyebrow: "limited edition // Romans 8:28",
     title: "The 828 Collection Drop",
     description: "Wear the promise. A considered collaboration with Saint Angelo.",
-    image: "/8281.png",
-    imageAlt: "The 828 Collection Drop by Selah Girl Society",
+    image: "/828girls.png",
+    imageAlt: "Selah Girl Society café lookbook",
     href: "/shop?collection=828-series",
     action: "Discover the drop",
   },
@@ -342,16 +343,6 @@ const homeStories = [
     imageAlt: "A moment from the Selah Girl Society lookbook",
     href: "/about",
     action: "our story",
-  },
-  {
-    eyebrow: "our purpose · pakistan",
-    title: "A future shaped by freedom and dignity.",
-    description:
-      "A percentage of every Selah purchase supports Christian families trapped in debt bondage through our partnership with InnerCity Mission: Freedom Pakistan. Thank you for being part of this work when you shop.",
-    image: "/selah13.png",
-    imageAlt: "Selah Girl Society campaign portrait",
-    href: "/pakistan-journey",
-    action: "our Pakistan journey",
   },
 ];
 
@@ -370,7 +361,7 @@ function HomeStories() {
   }, [isPaused]);
 
   return (
-    <section className="home-purpose" aria-label="About Selah and our Pakistan partnership">
+    <section className="home-purpose" aria-label="About Selah">
       <div className="home-purpose-copy">
         <ChromeOrnament variant="star" className="chrome-ornament--purpose" />
         <ChromeOrnament variant="heart" className="chrome-ornament--purpose-drift" />
@@ -440,8 +431,7 @@ function HomeCollections() {
 
   useEffect(() => {
     const grid = gridRef.current;
-    if (!grid || window.matchMedia("(min-width: 768px), (prefers-reduced-motion: reduce)").matches)
-      return;
+    if (!grid || window.matchMedia("(min-width: 768px), (prefers-reduced-motion: reduce)").matches) return;
 
     let interval = 0;
     const startAutoplay = () => {
@@ -484,12 +474,10 @@ function HomeCollections() {
         const panels = Array.from(grid.querySelectorAll<HTMLElement>(".collection-feature__panel"));
         const nearest = panels.reduce(
           (best, panel, index) =>
-            Math.abs(panel.offsetLeft - grid.scrollLeft) <
-            Math.abs(panels[best].offsetLeft - grid.scrollLeft)
-              ? index
-              : best,
-          0,
-        );
+          Math.abs(panel.offsetLeft - grid.scrollLeft) < Math.abs(panels[best].offsetLeft - grid.scrollLeft)
+            ? index
+            : best,
+        0);
         activePanelRef.current = nearest;
         setActivePanel(nearest);
       });
@@ -508,7 +496,7 @@ function HomeCollections() {
       aria-label="Shop the Selah collections"
     >
       <h2 className="collection-feature__label">
-        <ChromeOrnament variant="chrome1" className="chrome-ornament--label" />
+        Our Collection <Plus aria-hidden="true" className="size-3.5" />
       </h2>
       <div className="collection-feature__grid" ref={gridRef}>
         {collections.map((item) => (
@@ -520,7 +508,7 @@ function HomeCollections() {
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               <Link to={item.href} className="collection-feature__link">
-                {item.action} <ShoppingBag size={14} aria-hidden="true" />
+                {item.action} <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
           </article>
@@ -534,9 +522,7 @@ function HomeCollections() {
             aria-label={`Show ${item.title}`}
             aria-current={activePanel === index ? "true" : undefined}
             onClick={() => {
-              const panel = gridRef.current?.querySelectorAll<HTMLElement>(
-                ".collection-feature__panel",
-              )[index];
+              const panel = gridRef.current?.querySelectorAll<HTMLElement>(".collection-feature__panel")[index];
               panel?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
               activePanelRef.current = index;
               setActivePanel(index);
@@ -576,6 +562,8 @@ function Home() {
       </section> */}
 
       <HomeStories />
+
+      <PakistanFeature />
     </StoreLayout>
   );
 }
