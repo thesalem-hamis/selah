@@ -16,65 +16,35 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   Clock,
-  CheckCircle2,
   XCircle,
-  Sparkles,
   BarChart3,
   Users,
   Star,
   Activity,
-  MoreHorizontal,
-  Calendar,
-  Download,
+  CalendarDays,
   RefreshCw,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useState, useMemo, useEffect, useCallback, memo } from "react";
+import { useState, useMemo, useCallback, memo } from "react";
 
 export const Route = createFileRoute("/admin")({ component: AdminHome });
 
-// Loading component
 function LoadingScreen() {
   return (
-    <div className="flex items-center justify-center min-h-screen">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center gap-4"
-      >
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-          className="size-12 rounded-full border-4 border-primary/30 border-t-primary"
-        />
-        <p className="text-sm text-muted-foreground">Loading...</p>
-      </motion.div>
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="flex flex-col items-center gap-3">
+        <span className="size-8 animate-spin rounded-full border-2 border-muted border-t-foreground" />
+        <p className="text-sm text-muted-foreground">Loading your workspace…</p>
+      </div>
     </div>
   );
 }
 
-// AdminGate component - simplified and memoized
 const AdminGate = ({ children }: { children: ReactNode }) => {
   const { isAdmin, ready, user } = useAuth();
-
-  // While we rehydrate the session, show a loader
-  if (!ready) {
-    return <LoadingScreen />;
-  }
-
-  // Not signed in at all: show the admin login form (its own success handler
-  // will either show the admin area or kick the user back to /login).
-  if (!user) {
-    return <AdminLogin />;
-  }
-
-  // Signed in but not an admin: send them to the regular login page so they
-  // can sign in with a different account.
-  if (!isAdmin) {
-    return <Navigate to="/login" replace />;
-  }
-
-  // Render children with AdminLayout
+  if (!ready) return <LoadingScreen />;
+  if (!user) return <AdminLogin />;
+  if (!isAdmin) return <Navigate to="/login" replace />;
   return <AdminLayout>{children}</AdminLayout>;
 };
 
@@ -82,405 +52,341 @@ export const MemoizedAdminGate = memo(AdminGate);
 
 function AdminHome() {
   const { pathname } = useLocation();
-  const isOverview = pathname === "/admin";
-
-  // Determine what to render (memoized so the children prop stays referentially stable)
-  const content = useMemo(() => (isOverview ? <Overview /> : <Outlet />), [isOverview]);
-
+  const content = useMemo(() => (pathname === "/admin" ? <Overview /> : <Outlet />), [pathname]);
   return <MemoizedAdminGate>{content}</MemoizedAdminGate>;
+}
+
+type TimeRange = "7d" | "30d" | "90d";
+
+function StatCard({
+  label,
+  value,
+  change,
+  icon: Icon,
+  tone = "neutral",
+  index = 0,
+}: {
+  label: string;
+  value: string | number;
+  change?: string | null | undefined;
+  icon: typeof DollarSign;
+  tone?: "neutral" | "positive" | "warning";
+  index?: number;
+}) {
+  const positive = change?.startsWith("+");
+  const negative = change?.startsWith("-");
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.045, duration: 0.25 }}
+      className="rounded-lg border border-border bg-card p-5 sm:p-6"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-medium text-muted-foreground">{label}</p>
+        <span
+          className={cn(
+            "flex size-9 items-center justify-center rounded-md",
+            tone === "positive"
+              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+              : tone === "warning"
+                ? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                : "bg-muted text-foreground",
+          )}
+        >
+          <Icon className="size-[18px]" strokeWidth={1.8} />
+        </span>
+      </div>
+      <div className="mt-5 flex flex-wrap items-end justify-between gap-2">
+        <p className="text-2xl font-semibold tracking-tight sm:text-[30px]">{value}</p>
+        {change && (
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 pb-1 text-xs font-medium",
+              positive
+                ? "text-emerald-700 dark:text-emerald-400"
+                : negative
+                  ? "text-destructive"
+                  : "text-muted-foreground",
+            )}
+          >
+            {positive ? (
+              <ArrowUpRight className="size-3.5" />
+            ) : negative ? (
+              <ArrowDownRight className="size-3.5" />
+            ) : null}
+            {change}
+          </span>
+        )}
+      </div>
+    </motion.article>
+  );
 }
 
 function Overview() {
   const { formatPrice } = useCurrency();
-  const [timeRange, setTimeRange] = useState<"7d" | "30d" | "90d">("30d");
-  const [isRefreshing, setIsRefreshing] = useState(false);
-
+  const [timeRange, setTimeRange] = useState<TimeRange>("30d");
   const analytics = useQuery({
     queryKey: ["analytics", timeRange],
     queryFn: () => orderService.analytics(timeRange === "90d" ? "3m" : timeRange),
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
-
   const orders = useQuery({
     queryKey: ["admin-orders"],
     queryFn: () => orderService.list(),
     staleTime: 60 * 1000,
   });
 
-  const data = useMemo(() => analytics.data, [analytics.data]);
-  const orderRows = useMemo(() => orders.data ?? [], [orders.data]);
-
-  const timeRanges = useMemo(
-    () => [
-      { value: "7d", label: "7 days" },
-      { value: "30d", label: "30 days" },
-      { value: "90d", label: "90 days" },
-    ],
-    [],
+  const data = analytics.data;
+  const orderRows = orders.data ?? [];
+  const topProducts = useMemo(() => data?.topProducts?.slice(0, 5) ?? [], [data?.topProducts]);
+  const completedOrders = useMemo(
+    () => orderRows.filter((order) => order.status === "delivered").length,
+    [orderRows],
   );
 
-  const stats = useMemo(
-    () => [
-      {
-        label: "Revenue",
-        value: formatPrice(data?.revenue ?? 0),
-        icon: DollarSign,
-        change: data?.revenueChange ?? "+12.5%",
-        trend: (data?.revenueChange ?? "+12.5%").startsWith("+") ? "up" : "down",
-        color: "from-emerald-500 to-teal-500",
-        bgColor: "bg-emerald-50 dark:bg-emerald-950/20",
-      },
-      {
-        label: "Orders",
-        value: data?.orders ?? 0,
-        icon: ShoppingBag,
-        change: data?.ordersChange ?? "+8.2%",
-        trend: (data?.ordersChange ?? "+8.2%").startsWith("+") ? "up" : "down",
-        color: "from-blue-500 to-indigo-500",
-        bgColor: "bg-blue-50 dark:bg-blue-950/20",
-      },
-      {
-        label: "Units Sold",
-        value: data?.unitsSold ?? 0,
-        icon: Package,
-        change: data?.unitsSoldChange ?? "+15.3%",
-        trend: (data?.unitsSoldChange ?? "+15.3%").startsWith("+") ? "up" : "down",
-        color: "from-purple-500 to-pink-500",
-        bgColor: "bg-purple-50 dark:bg-purple-950/20",
-      },
-      {
-        label: "Avg. Order Value",
-        value: formatPrice(data?.averageOrderValue ?? 0),
-        icon: Activity,
-        change: data?.aovChange ?? "-2.1%",
-        trend: (data?.aovChange ?? "-2.1%").startsWith("+") ? "up" : "down",
-        color: "from-orange-500 to-red-500",
-        bgColor: "bg-orange-50 dark:bg-orange-950/20",
-      },
-    ],
-    [data],
-  );
+  const stats = [
+    {
+      label: "Total revenue",
+      value: formatPrice(data?.revenue ?? 0),
+      change: data?.revenueChange,
+      icon: DollarSign,
+      tone: "positive" as const,
+    },
+    {
+      label: "Total orders",
+      value: data?.orders ?? 0,
+      change: data?.ordersChange,
+      icon: ShoppingBag,
+      tone: "neutral" as const,
+    },
+    {
+      label: "Units sold",
+      value: data?.unitsSold ?? 0,
+      change: data?.unitsSoldChange,
+      icon: Package,
+      tone: "neutral" as const,
+    },
+    {
+      label: "Average order value",
+      value: formatPrice(data?.averageOrderValue ?? 0),
+      change: data?.aovChange,
+      icon: Activity,
+      tone: "neutral" as const,
+    },
+  ];
 
-  const storeHealth = useMemo(
-    () => [
-      {
-        label: "Pending orders",
-        value: data?.pendingOrders ?? 0,
-        icon: Clock,
-        color: "text-yellow-600",
-        bgColor: "bg-yellow-50 dark:bg-yellow-950/20",
-      },
-      {
-        label: "Low stock pieces",
-        value: data?.lowStock ?? 0,
-        icon: AlertTriangle,
-        color: "text-orange-600",
-        bgColor: "bg-orange-50 dark:bg-orange-950/20",
-      },
-      {
-        label: "Out of stock",
-        value: data?.outOfStock ?? 0,
-        icon: XCircle,
-        color: "text-red-600",
-        bgColor: "bg-red-50 dark:bg-red-950/20",
-      },
-    ],
-    [data],
-  );
+  const healthItems = [
+    {
+      label: "Pending orders",
+      value: data?.pendingOrders ?? 0,
+      icon: Clock,
+      note: "Awaiting processing",
+    },
+    {
+      label: "Low stock products",
+      value: data?.lowStock ?? 0,
+      icon: AlertTriangle,
+      note: "Consider replenishing",
+    },
+    {
+      label: "Out of stock",
+      value: data?.outOfStock ?? 0,
+      icon: XCircle,
+      note: "Unavailable to customers",
+    },
+  ];
 
-  const topProducts = useMemo(() => data?.topProducts?.slice(0, 4) ?? [], [data?.topProducts]);
+  const refresh = useCallback(async () => {
+    await Promise.all([analytics.refetch(), orders.refetch()]);
+  }, [analytics.refetch, orders.refetch]);
 
-  const recentActivity = useMemo(
-    () => [
-      {
-        icon: Users,
-        label: "New customers",
-        value: String(data?.newCustomers ?? 0),
-        change: "+18%",
-        color: "from-blue-500 to-cyan-500",
-      },
-      {
-        icon: Star,
-        label: "Active products",
-        value: String(data?.totalProducts ?? 0),
-        change: "+0.2",
-        color: "from-yellow-500 to-amber-500",
-      },
-      {
-        icon: CheckCircle2,
-        label: "Completed orders",
-        value: String(orderRows.filter((o) => o.status === "delivered").length),
-        change: "+12%",
-        color: "from-emerald-500 to-green-500",
-      },
-    ],
-    [data, orderRows],
-  );
-
-  const handleTimeRangeChange = useCallback((range: typeof timeRange) => {
-    setTimeRange(range);
-  }, []);
-
-  const handleRefresh = useCallback(async () => {
-    setIsRefreshing(true);
-    try {
-      await analytics.refetch();
-    } finally {
-      setIsRefreshing(false);
-    }
-  }, [analytics.refetch]);
-
-  const handleDownload = useCallback(() => {
-    // Implement download functionality
-    console.log("Download report");
-  }, []);
+  const isRefreshing = analytics.isFetching || orders.isFetching;
 
   return (
-    <div className="space-y-12">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 border-b border-[#E5E5E5] pb-8"
-      >
+    <div className="space-y-7 sm:space-y-8">
+      <section className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#1A1A1A] flex items-center gap-2">
-            <BarChart3 className="size-4" />
-            Studio overview
-          </p>
-          <h1
-            className="mt-4 text-4xl text-[#1A1A1A] md:text-6xl"
-            style={{ fontFamily: "var(--font-selah)", fontWeight: 300 }}
-          >
-            Good morning.
-          </h1>
-          <p className="mt-4 text-[13px] text-[#777777] uppercase tracking-[0.1em]">
-            Here's what's happening with your store today.
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <BarChart3 className="size-4" /> Store overview
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Good to see you.</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Here’s a snapshot of what’s happening in your store.
           </p>
         </div>
-
-        <div className="flex items-center gap-3">
-          {/* Time Range Selector */}
-          <div className="flex border border-[#E5E5E5]">
-            {timeRanges.map((range) => (
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="inline-flex rounded-md border border-border bg-card p-1"
+            aria-label="Analytics time range"
+          >
+            {(["7d", "30d", "90d"] as const).map((range) => (
               <button
-                key={range.value}
-                onClick={() => handleTimeRangeChange(range.value as typeof timeRange)}
+                key={range}
+                type="button"
+                onClick={() => setTimeRange(range)}
+                aria-pressed={timeRange === range}
                 className={cn(
-                  "px-4 py-3 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors border-r border-[#E5E5E5] last:border-r-0",
-                  timeRange === range.value
-                    ? "bg-[#1A1A1A] text-white"
-                    : "bg-white text-[#777777] hover:bg-[#F9F9F9] hover:text-[#1A1A1A]",
+                  "rounded px-3 py-2 text-xs font-medium transition-colors",
+                  timeRange === range
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                {range.label}
+                {range === "7d" ? "7 days" : range === "30d" ? "30 days" : "90 days"}
               </button>
             ))}
           </div>
-
           <button
-            onClick={handleRefresh}
+            type="button"
+            onClick={refresh}
             disabled={isRefreshing}
-            className="p-3 border border-[#E5E5E5] text-[#1A1A1A] hover:bg-[#F9F9F9] transition-colors disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-primary px-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
           >
             <RefreshCw className={cn("size-4", isRefreshing && "animate-spin")} />
-          </button>
-          <button
-            onClick={handleDownload}
-            className="p-3 border border-[#E5E5E5] text-[#1A1A1A] hover:bg-[#F9F9F9] transition-colors"
-          >
-            <Download className="size-4" />
+            <span className="hidden sm:inline">Refresh</span>
           </button>
         </div>
-      </motion.div>
+      </section>
 
-      {/* Stats Grid */}
-      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      {(analytics.isError || orders.isError) && (
+        <div
+          role="alert"
+          className="rounded-md border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+        >
+          Some dashboard information could not be loaded. Try refreshing the page.
+        </div>
+      )}
+
+      <section aria-label="Store performance" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat, index) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className="relative border border-[#1A1A1A] bg-white p-6 transition-all hover:bg-[#1A1A1A] hover:text-white group"
-          >
-            <div className="relative">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center justify-center">
-                  <stat.icon className="size-5 text-[#1A1A1A] group-hover:text-white" />
-                </div>
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.1em]",
-                    stat.trend === "up" ? "text-emerald-600 group-hover:text-emerald-400" : "text-red-600 group-hover:text-red-400",
-                  )}
-                >
-                  {stat.trend === "up" ? (
-                    <ArrowUpRight className="size-3" />
-                  ) : (
-                    <ArrowDownRight className="size-3" />
-                  )}
-                  {stat.change}
-                </span>
-              </div>
+          <StatCard key={stat.label} {...stat} index={index} />
+        ))}
+      </section>
 
-              <p className="mt-8 text-[11px] font-bold uppercase tracking-[0.2em] text-[#777777] group-hover:text-[#BBBBBB]">
-                {stat.label}
-              </p>
-              <p
-                className="mt-2 text-3xl md:text-4xl text-[#1A1A1A] group-hover:text-white"
-                style={{ fontFamily: "var(--font-selah)", fontWeight: 300 }}
-              >
-                {stat.value}
+      <section className="grid gap-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <div className="rounded-lg border border-border bg-card">
+          <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
+            <div>
+              <h2 className="text-base font-semibold">Store health</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Items that may need your attention
               </p>
             </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Main Grid */}
-      <div className="grid gap-8 lg:grid-cols-2">
-        {/* Store Health */}
-        <motion.section
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4 }}
-          className="border border-[#E5E5E5] bg-white p-8"
-        >
-          <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-6">
-            <h2
-              className="text-2xl md:text-3xl text-[#1A1A1A]"
-              style={{ fontFamily: "var(--font-selah)", fontWeight: 300 }}
-            >
-              Store Health
-            </h2>
-            <button className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#777777] hover:text-[#1A1A1A] transition-colors">
-              VIEW DETAILS
-            </button>
+            <span className="rounded-md bg-muted p-2 text-muted-foreground">
+              <Activity className="size-4" />
+            </span>
           </div>
-
-          <div className="mt-6 space-y-4">
-            {storeHealth.map((item, index) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.5 + index * 0.1 }}
-                className="flex items-center justify-between p-4 border border-[#E5E5E5] hover:border-[#1A1A1A] transition-colors"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center justify-center">
-                    <item.icon className="size-5 text-[#1A1A1A]" />
+          <div className="divide-y divide-border px-5 sm:px-6">
+            {healthItems.map(({ label, value, icon: Icon, note }) => (
+              <div key={label} className="flex items-center justify-between gap-4 py-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                    <Icon className="size-[17px]" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{label}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{note}</p>
                   </div>
-                  <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#1A1A1A]">{item.label}</span>
                 </div>
-                <span className="font-bold text-lg text-[#1A1A1A]">{item.value}</span>
-              </motion.div>
+                <span className="text-lg font-semibold tabular-nums">{value}</span>
+              </div>
             ))}
           </div>
-        </motion.section>
+        </div>
 
-        {/* Top Products */}
-        <motion.section
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4 }}
-          className="border border-[#E5E5E5] bg-white p-8"
-        >
-          <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-6">
-            <h2
-              className="text-2xl md:text-3xl text-[#1A1A1A]"
-              style={{ fontFamily: "var(--font-selah)", fontWeight: 300 }}
-            >
-              Top Pieces
-            </h2>
-            <button className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#777777] hover:text-[#1A1A1A] transition-colors">
-              VIEW ALL
-            </button>
+        <div className="rounded-lg border border-border bg-card">
+          <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
+            <div>
+              <h2 className="text-base font-semibold">Top products</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Best-performing products in this period
+              </p>
+            </div>
+            <Star className="size-4 text-muted-foreground" />
           </div>
-
-          <div className="mt-6 space-y-4">
-            {topProducts.map((item, index) => (
-              <motion.div
-                key={item.name}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + index * 0.1 }}
-                className="flex items-center justify-between gap-4 p-4 border border-[#E5E5E5] hover:border-[#1A1A1A] transition-colors"
-              >
-                <div className="flex items-center gap-4 flex-1">
-                  <div className="flex items-center justify-center">
-                    <Star className="size-4 text-[#1A1A1A]" />
+          <div className="px-5 sm:px-6">
+            {topProducts.length ? (
+              topProducts.map((item, index) => {
+                const share = data?.unitsSold ? (item.units / data.unitsSold) * 100 : 0;
+                return (
+                  <div
+                    key={`${item.name}-${index}`}
+                    className="flex items-center gap-3 border-b border-border py-4 last:border-0"
+                  >
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-semibold text-muted-foreground">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium">{item.name}</p>
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                        <div
+                          className="h-full rounded-full bg-foreground/70"
+                          style={{ width: `${Math.min(100, Math.max(0, share))}%` }}
+                        />
+                      </div>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="text-sm font-semibold tabular-nums">{item.units}</p>
+                      <p className="text-[11px] text-muted-foreground">sold</p>
+                    </div>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#1A1A1A] truncate">{item.name}</p>
-                    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#777777]">#{index + 1} Best Seller</p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <p className="text-[14px] font-bold text-[#1A1A1A]">{item.units} sold</p>
-                  <p className="mt-1 text-[11px] font-bold tracking-[0.1em] text-[#777777]">
-                    {((item.units / (data?.unitsSold || 1)) * 100).toFixed(1)}%
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-
-            {!topProducts.length && (
-              <div className="text-center py-10 text-[12px] font-bold uppercase tracking-[0.1em] text-[#777777]">
-                No sales data yet
+                );
+              })
+            ) : (
+              <div className="py-12 text-center">
+                <Package className="mx-auto size-7 text-muted-foreground/60" />
+                <p className="mt-3 text-sm font-medium">No product sales yet</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Top products will appear here when sales come in.
+                </p>
               </div>
             )}
           </div>
-        </motion.section>
-      </div>
-
-      {/* Recent Activity */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6 }}
-        className="border border-[#E5E5E5] bg-[#1A1A1A] p-8 text-white"
-      >
-        <div className="flex items-center justify-between border-b border-[#333333] pb-6">
-          <h2
-            className="text-2xl md:text-3xl"
-            style={{ fontFamily: "var(--font-selah)", fontWeight: 300 }}
-          >
-            Recent Activity
-          </h2>
-          <Calendar className="size-4 text-[#777777]" />
         </div>
+      </section>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
-          {recentActivity.map((item, index) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.7 + index * 0.1 }}
-              className="p-6 border border-[#333333] bg-[#222222]"
-            >
-              <div className="flex items-center gap-4">
-                <div className="flex items-center justify-center">
-                  <item.icon className="size-5 text-white" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-white">{item.label}</p>
-                  <p className="mt-1 text-[10px] font-bold tracking-[0.2em] text-[#777777]">{item.change} this period</p>
-                </div>
-              </div>
-              <p
-                className="mt-6 text-3xl md:text-4xl text-white"
-                style={{ fontFamily: "var(--font-selah)", fontWeight: 300 }}
-              >
-                {item.value}
-              </p>
-            </motion.div>
-          ))}
+      <section className="rounded-lg border border-border bg-card">
+        <div className="flex flex-col gap-2 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div>
+            <h2 className="text-base font-semibold">Store activity</h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              A few useful totals from your store
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+            <CalendarDays className="size-4" /> Selected period:{" "}
+            {timeRange === "7d"
+              ? "Last 7 days"
+              : timeRange === "30d"
+                ? "Last 30 days"
+                : "Last 90 days"}
+          </span>
         </div>
-      </motion.section>
+        <div className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <Users className="size-4" /> New customers
+            </div>
+            <p className="mt-4 text-2xl font-semibold tabular-nums">{data?.newCustomers ?? "—"}</p>
+          </div>
+          <div className="p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <Package className="size-4" /> Active products
+            </div>
+            <p className="mt-4 text-2xl font-semibold tabular-nums">{data?.totalProducts ?? "—"}</p>
+          </div>
+          <div className="p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <ShoppingBag className="size-4" /> Delivered orders
+            </div>
+            <p className="mt-4 text-2xl font-semibold tabular-nums">
+              {orders.isLoading ? "—" : completedOrders}
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
