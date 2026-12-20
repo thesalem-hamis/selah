@@ -1,3 +1,558 @@
+/* ===== This whole file is commented out. Every line is wrapped in its own comment. ===== */
+/* Original comments inside this file were turned into plain comment lines too. */
+
+/*  Home page, matched to the reference board. Loaded after home.css. */
+
+/*  Hero copy */
+/* .selah-hero__copy { */
+/*   right: 20px; */
+/*   bottom: auto; */
+/*   left: 20px; */
+/*   top: 50%; */
+/*   display: grid; */
+/*   gap: 14px; */
+/*   max-width: 560px; */
+/*   transform: translateY(-34%); */
+/* } */
+/* .selah-hero__kicker { */
+/*   margin: 0; */
+/*   font-size: 10px; */
+/*   font-weight: 700; */
+/*   letter-spacing: 0.2em; */
+/*   text-transform: uppercase; */
+/*   color: rgb(255 255 255 / 88%); */
+/* } */
+/* .selah-hero__title { */
+/*   margin: 0; */
+/*   color: #fff; */
+/*   font-size: clamp(2.2rem, 7vw, 4.6rem); */
+/*   line-height: 1.02; */
+/* } */
+/* .selah-hero__title em { */
+/*   color: var(--selah-pink); */
+/*   font-style: italic; */
+/*   font-weight: 800; */
+/* } */
+/* .selah-hero__copy .home-metal-button { */
+/*   justify-self: start; */
+/*   display: inline-flex; */
+/*   align-items: center; */
+/*   gap: 12px; */
+/*   margin-top: 8px; */
+/*   border: 1px solid rgb(255 255 255 / 85%); */
+/*   border-radius: 999px; */
+/*   padding: 12px 26px; */
+/*   background: rgb(255 255 255 / 10%); */
+/*   color: #fff; */
+/*   font-size: 12px; */
+/*   font-weight: 700; */
+/*   letter-spacing: 0.1em; */
+/*   text-transform: uppercase; */
+/*   text-decoration: none; */
+/* } */
+/* .selah-hero__copy .home-metal-button:hover { */
+/*   background: #fff; */
+/*   color: var(--selah-black); */
+/* } */
+/* @media (min-width: 768px) { */
+/*   .selah-hero__copy { */
+/*     right: auto; */
+/*     left: clamp(32px, 5vw, 80px); */
+/*     top: auto; */
+/*     bottom: clamp(60px, 14vh, 140px); */
+/*     transform: none; */
+/*   } */
+/* } */
+
+/*  Collections */
+/* .home-collections.collection-feature { */
+/*   padding-top: 8px; */
+/* } */
+/* .collection-feature__label { */
+/*   display: flex; */
+/*   align-items: center; */
+/*   justify-content: center; */
+/*   gap: 8px; */
+/*   margin: 10px 0 18px; */
+/*   color: var(--selah-black); */
+/*   font-family: var(--font-sans) !important; */
+/*   font-size: 11px !important; */
+/*   font-variation-settings: normal !important; */
+/*   font-weight: 700 !important; */
+/*   letter-spacing: 0.18em !important; */
+/*   text-transform: uppercase; */
+/* } */
+/* .collection-feature__grid { */
+/*   gap: clamp(10px, 1.6vw, 22px); */
+/*   overflow: visible; */
+/*   border-radius: 0; */
+/*   background: transparent; */
+/* } */
+/* .collection-feature__panel { */
+/*   align-items: flex-end; */
+/*   aspect-ratio: 1.45; */
+/*   overflow: hidden; */
+/*   border: 1px solid rgb(255 255 255 / 80%); */
+/*   border-radius: 22px; */
+/*   background: var(--selah-silver-light); */
+/*   box-shadow: 0 24px 44px -28px rgb(34 33 36 / 40%); */
+/* } */
+/* .collection-feature__shade { */
+/*   background: linear-gradient(180deg, rgb(34 33 36 / 0%) 40%, rgb(34 33 36 / 55%) 100%); */
+/* } */
+/* .collection-feature__copy { */
+/*   display: grid; */
+/*   gap: 2px; */
+/*   padding: clamp(16px, 2vw, 28px); */
+/* } */
+/* .collection-feature__copy h3 { */
+/*   margin: 0; */
+/*   color: #fff; */
+/*   font-size: clamp(1.6rem, 3vw, 2.6rem); */
+/*   line-height: 1; */
+/*   text-transform: none; */
+/* } */
+/* .collection-feature__copy p { */
+/*   margin: 2px 0 14px; */
+/*   color: rgb(255 255 255 / 85%); */
+/*   font-size: clamp(12px, 1vw, 15px); */
+/* } */
+/* .collection-feature__link { */
+/*   justify-self: start; */
+/*   border: 1px solid rgb(255 255 255 / 85%); */
+/*   border-radius: 999px; */
+/*   padding: 7px 16px; */
+/*   background: rgb(255 255 255 / 14%); */
+/*   -webkit-backdrop-filter: blur(10px); */
+/*   backdrop-filter: blur(10px); */
+/*   color: #fff; */
+/*   font-size: 10px; */
+/*   font-weight: 700; */
+/*   letter-spacing: 0.12em; */
+/* } */
+/* .collection-feature__link:hover { */
+/*   background: var(--selah-pink); */
+/*   border-color: var(--selah-pink); */
+/* } */
+/* @media (max-width: 767px) { */
+/*   .collection-feature__grid { */
+/*     gap: 12px; */
+/*   } */
+/*   .collection-feature__panel { */
+/*     aspect-ratio: 0.9; */
+/*   } */
+/* } */
+
+/*  About / Pakistan story panel */
+/* .home-purpose { */
+/*   border: 1px solid rgb(255 255 255 / 85%); */
+/*   border-radius: 28px; */
+/*   background: linear-gradient(150deg, #fff, #eceef1); */
+/*   box-shadow: inset 0 1px 1px #fff, 0 30px 60px -40px rgb(34 33 36 / 35%); */
+/* } */
+/* .home-purpose-copy { */
+/*   background: */
+/*     radial-gradient(ellipse at 8% 0%, rgb(242 215 232 / 90%), transparent 46%), */
+/*     transparent; */
+/* } */
+/* .home-purpose-copy h2 { */
+/*   font-size: clamp(2rem, 3.6vw, 3.4rem); */
+/* } */
+/* .home-purpose-image { */
+/*   display: grid; */
+/*   place-items: center; */
+/*   background: transparent; */
+/* } */
+/* .home-purpose-image img { */
+/*   inset: 9%; */
+/*   width: 82%; */
+/*   height: 82%; */
+/*   border: 8px solid #fff; */
+/*   border-radius: 6px; */
+/*   box-shadow: 0 24px 44px -20px rgb(34 33 36 / 45%); */
+/*   transform: rotate(2.5deg); */
+/*   object-position: center; */
+/* } */
+/* .home-purpose-image img:nth-child(odd) { */
+/*   transform: rotate(-2.5deg); */
+/* } */
+/* .home-purpose-tabs button[aria-pressed="true"] { */
+/*   color: var(--selah-black); */
+/* } */
+/* .home-purpose .home-outline-button { */
+/*   background: var(--selah-pink); */
+/* } */
+
+/*  Mobile fixes */
+/* @media (max-width: 767px) { */
+/*   .selah-hero__copy { */
+/*     top: auto; */
+/*     bottom: 56px; */
+/*     transform: none; */
+/*     gap: 10px; */
+/*   } */
+/*   .selah-hero__title { */
+/*     font-size: clamp(2rem, 9vw, 2.8rem); */
+/*     text-shadow: 0 2px 18px rgb(34 33 36 / 45%); */
+/*   } */
+/*   .collection-feature__grid { */
+/*     overflow-x: auto; */
+/*     gap: 12px; */
+/*   } */
+/*   .collection-feature__panel { */
+/*     flex: 0 0 100%; */
+/*     aspect-ratio: 0.95; */
+/*   } */
+/* } */
+
+/* .selah-hero__copy .home-metal-button { */
+/*   background-image: none; */
+/*   background-color: rgb(255 255 255 / 12%); */
+/*   -webkit-backdrop-filter: blur(12px); */
+/*   backdrop-filter: blur(12px); */
+/*   min-height: 0; */
+/* } */
+
+/*  Collection tiles: eyebrow (e.g. "limited edition // Romans 8:28") white and bolder */
+/* html body .collection-feature__copy .collection-feature__eyebrow { */
+/*   margin-bottom: 8px; */
+/*   color: rgb(255 255 255 / 92%); */
+/*   font-family: var(--font-sans); */
+/*   font-size: clamp(10px, 0.9vw, 13px); */
+/*   font-weight: 800; */
+/*   letter-spacing: 0.16em; */
+/*   text-transform: uppercase; */
+/*   text-shadow: 0 1px 6px rgb(0 0 0 / 35%); */
+/* } */
+/* html body .collection-feature__copy h3 { */
+/*   text-transform: uppercase; */
+/*   font-size: clamp(1.3rem, 2.4vw, 2.1rem); */
+/*   letter-spacing: -0.01em; */
+/* } */
+/* html body .collection-feature__link { */
+/*   display: inline-flex; */
+/*   align-items: center; */
+/*   gap: 8px; */
+/*   text-transform: uppercase; */
+/* } */
+
+/*  Collection tiles: a light overlay, just enough for the white copy to read on bright photos */
+/* html body .collection-feature__shade { */
+/*   background: */
+/*     linear-gradient(rgb(20 18 24 / 8%), rgb(20 18 24 / 8%)), */
+/*     linear-gradient(180deg, rgb(20 18 24 / 0%) 40%, rgb(20 18 24 / 20%) 72%, rgb(20 18 24 / 42%) 100%); */
+/* } */
+
+/*  Collection tiles: image zooms in on hover */
+/* html body .collection-feature__panel { */
+/*   isolation: isolate; */
+/*   transform: translateZ(0); */
+/* } */
+/* html body .collection-feature__panel > img { */
+/*   transform: scale(1); */
+/*   transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); */
+/*   will-change: transform; */
+/* } */
+/* @media (hover: hover) { */
+/*   html body .collection-feature__panel:hover > img { */
+/*     transform: scale(1.08); */
+/*   } */
+/* } */
+/* @media (prefers-reduced-motion: reduce) { */
+/*   html body .collection-feature__panel > img { */
+/*     transition: none; */
+/*   } */
+/*   html body .collection-feature__panel:hover > img { */
+/*     transform: none; */
+/*   } */
+/* } */
+
+/*  ─────────────────────────────────────────────────────────── */
+/*    About / Pakistan story panel — calm editorial split. */
+/*    Big light statement, outlined pill, hairline tab list, framed photo. */
+/*    ─────────────────────────────────────────────────────────── */
+/* html body .home-purpose { */
+/*   border: 0; */
+/*   border-radius: 16px; */
+/*   background: #eef0f3; */
+/*   box-shadow: none; */
+/* } */
+/* html body .home-purpose-copy { */
+/*   background: #eef0f3; */
+/* } */
+/* html body .home-purpose .chrome-ornament--purpose, */
+/* html body .home-purpose .chrome-ornament--purpose-drift, */
+/* html body .home-purpose .chrome-ornament--purpose-tiny { */
+/*   opacity: 0.85; */
+/* } */
+
+/*  Story text: swaps with a soft blur + lift */
+/* html body .home-purpose-story { */
+/*   filter: blur(8px); */
+/*   transform: translateY(10px); */
+/*   transition: */
+/*     opacity 700ms ease, */
+/*     filter 700ms ease, */
+/*     transform 700ms ease, */
+/*     visibility 0s linear 700ms; */
+/* } */
+/* html body .home-purpose-story.is-active { */
+/*   filter: none; */
+/*   transform: none; */
+/*   transition-delay: 0s; */
+/* } */
+/* html body .home-purpose-story .home-kicker { */
+/*   color: #8a8890; */
+/*   font-size: 11px; */
+/*   font-weight: 600; */
+/*   letter-spacing: 0.16em; */
+/* } */
+/* html body .home-purpose-copy h2:not(#_) { */
+/*   max-width: 640px; */
+/*   margin: 12px 0 14px; */
+/*   color: #55535a; */
+/*   font-size: clamp(1.8rem, 2.7vw, 2.6rem); */
+/*   font-weight: 450 !important; */
+/*   font-variation-settings: "wdth" 100; */
+/*   letter-spacing: -0.015em; */
+/*   line-height: 1.12; */
+/* } */
+/* html body .home-purpose-story > p { */
+/*   max-width: 520px; */
+/*   margin: 0 0 20px; */
+/*   color: #77757c; */
+/*   font-size: 14px; */
+/*   line-height: 1.55; */
+/* } */
+
+/*  Outlined pill → fills pink on hover */
+/* html body .home-purpose a.home-outline-button:not(#_) { */
+/*   background-color: transparent !important; */
+/*   background-image: linear-gradient(var(--btn-pink, #e83291), var(--btn-pink, #e83291)) !important; */
+/*   background-repeat: no-repeat !important; */
+/*   background-position: bottom center !important; */
+/*   background-size: 100% 0% !important; */
+/*   border: 1px solid #55535a !important; */
+/*   color: #55535a !important; */
+/*   min-height: 40px; */
+/*   padding: 10px 20px; */
+/*   box-shadow: none !important; */
+/*   font-size: 12px; */
+/*   letter-spacing: 0.08em; */
+/* } */
+/* html body .home-purpose a.home-outline-button:not(#_):hover { */
+/*   background-size: 100% 100% !important; */
+/*   border-color: var(--btn-pink, #e83291) !important; */
+/*   color: #fff !important; */
+/* } */
+
+/*  Tab list: hairlines, quiet until active */
+/* html body .home-purpose-tabs button { */
+/*   border-top: 1px solid #cfd1d6; */
+/*   padding: 12px 0; */
+/*   color: #a3a1a8; */
+/*   font-size: clamp(17px, 1.6vw, 22px); */
+/*   font-weight: 700; */
+/*   letter-spacing: -0.01em; */
+/*   opacity: 1; */
+/* } */
+/* html body .home-purpose-tabs button:last-child { */
+/*   border-bottom: 1px solid #cfd1d6; */
+/* } */
+/* html body .home-purpose-tabs button[aria-pressed="true"] { */
+/*   border-top-color: #cfd1d6; */
+/*   color: #222124; */
+/* } */
+/* html body .home-purpose-tabs button:hover, */
+/* html body .home-purpose-tabs button:focus-visible { */
+/*   color: var(--selah-pink); */
+/* } */
+/* html body .home-purpose-tabs button[aria-pressed="true"]:hover { */
+/*   color: #222124; */
+/* } */
+
+/*  Photo: flat, framed by the panel, no polaroid tilt */
+/* html body .home-purpose-image { */
+/*   background: #f7f8fa; */
+/* } */
+/* html body .home-purpose-image img, */
+/* html body .home-purpose-image img:nth-child(odd) { */
+/*   inset: 24px; */
+/*   width: calc(100% - 48px); */
+/*   height: calc(100% - 48px); */
+/*   border: 0; */
+/*   border-radius: 12px; */
+/*   box-shadow: none; */
+/*   transform: scale(1.015); */
+/*   object-position: center 30%; */
+/*   transition: */
+/*     opacity 900ms ease, */
+/*     transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1); */
+/* } */
+/* html body .home-purpose-image img.is-active, */
+/* html body .home-purpose-image img.is-active:nth-child(odd) { */
+/*   transform: scale(1); */
+/* } */
+/* @media (max-width: 767px) { */
+/*   html body .home-purpose-image img, */
+/*   html body .home-purpose-image img:nth-child(odd) { */
+/*     inset: 12px; */
+/*     width: calc(100% - 24px); */
+/*     height: calc(100% - 24px); */
+/*   } */
+/*   html body .home-purpose-copy h2 { */
+/*     font-size: clamp(1.9rem, 8vw, 2.4rem); */
+/*   } */
+/* } */
+/* @media (prefers-reduced-motion: reduce) { */
+/*   html body .home-purpose-story, */
+/*   html body .home-purpose-image img { */
+/*     filter: none; */
+/*     transform: none; */
+/*     transition: none; */
+/*   } */
+/* } */
+
+/*  ── About / Pakistan: separate card + free-standing photo, with brand colour touches ── */
+/* html body .home-purpose { */
+/*   gap: 16px; */
+/*   background: transparent; */
+/*   overflow: visible; */
+/* } */
+/* html body .home-purpose-copy { */
+/*   border-radius: 16px; */
+/*   background: */
+/*     radial-gradient(ellipse at 0% 0%, rgb(242 215 232 / 95%), transparent 55%), */
+/*     radial-gradient(ellipse at 100% 100%, rgb(242 215 232 / 45%), transparent 50%), */
+/*     #f3f1f5; */
+/* } */
+/* html body .home-purpose-image { */
+/*   overflow: hidden; */
+/*   border-radius: 16px; */
+/*   background: transparent; */
+/* } */
+/* html body .home-purpose-image img, */
+/* html body .home-purpose-image img:nth-child(odd) { */
+/*   inset: 0; */
+/*   width: 100%; */
+/*   height: 100%; */
+/*   border-radius: 16px; */
+/* } */
+/* html body .home-purpose-story .home-kicker { */
+/*   color: var(--selah-pink); */
+/* } */
+/* html body .home-purpose a.home-outline-button:not(#_) { */
+/*   border-color: var(--selah-pink) !important; */
+/*   color: var(--selah-pink) !important; */
+/* } */
+/* html body .home-purpose-tabs button { */
+/*   border-top-color: rgb(232 50 145 / 22%); */
+/* } */
+/* html body .home-purpose-tabs button:last-child { */
+/*   border-bottom-color: rgb(232 50 145 / 22%); */
+/* } */
+/* html body .home-purpose-tabs button[aria-pressed="true"] { */
+/*   border-top-color: var(--selah-pink); */
+/* } */
+/* @media (max-width: 767px) { */
+/*   html body .home-purpose { */
+/*     gap: 12px; */
+/*   } */
+/*   html body .home-purpose-image img, */
+/*   html body .home-purpose-image img:nth-child(odd) { */
+/*     inset: 0; */
+/*     width: 100%; */
+/*     height: 100%; */
+/*   } */
+/* } */
+
+/*  ── About / Pakistan: silver card like the product cards, black Title Case text ── */
+/* html body .home-purpose { */
+/*   margin-top: clamp(40px, 6vw, 80px); */
+/* } */
+/* html body .home-purpose-copy { */
+/*   border: 1px solid rgb(255 255 255 / 90%); */
+/*   border-radius: 22px; */
+/*   background: linear-gradient(160deg, rgb(255 255 255 / 92%), rgb(226 228 233 / 70%)), #eceef1; */
+/*   box-shadow: */
+/*     inset 0 1px 1px #fff, */
+/*     0 10px 24px -20px rgb(34 33 36 / 28%); */
+/* } */
+/* html body .home-purpose-image, */
+/* html body .home-purpose-image img, */
+/* html body .home-purpose-image img:nth-child(odd) { */
+/*   border-radius: 22px; */
+/* } */
+/* html body .home-purpose-story .home-kicker, */
+/* html body .home-purpose-copy h2:not(#_), */
+/* html body .home-purpose-tabs button { */
+/*   text-transform: capitalize; */
+/* } */
+/* html body .home-purpose-story .home-kicker { */
+/*   color: var(--selah-pink); */
+/*   font-size: 12px; */
+/*   letter-spacing: 0.1em; */
+/* } */
+/* html body .home-purpose-copy h2:not(#_) { */
+/*   color: #222124; */
+/* } */
+/* html body .home-purpose-story > p { */
+/*   color: #222124; */
+/* } */
+/* html body .home-purpose-tabs button { */
+/*   border-top-color: rgb(34 33 36 / 14%); */
+/*   color: rgb(34 33 36 / 40%); */
+/* } */
+/* html body .home-purpose-tabs button:last-child { */
+/*   border-bottom-color: rgb(34 33 36 / 14%); */
+/* } */
+/* html body .home-purpose-tabs button[aria-pressed="true"] { */
+/*   border-top-color: var(--selah-pink); */
+/*   color: #222124; */
+/* } */
+
+/*  About button: ALL CAPS */
+/* html body .home-purpose a.home-outline-button:not(#_) { */
+/*   text-transform: uppercase !important; */
+/*   font-weight: 700; */
+/*   letter-spacing: 0.12em; */
+/* } */
+
+/*  About card: shorter. */
+/*    The 660px min-heights in home.css are already overridden here, so the height */
+/*    comes from the content: padding, heading size and the gap above the tabs. */
+/* html body .home-purpose { */
+/*   min-height: 0; */
+/* } */
+/* html body .home-purpose-copy, */
+/* html body .home-purpose-image { */
+/*   min-height: 460px; */
+/* } */
+/* html body .home-purpose-copy { */
+/*   padding: clamp(24px, 3vw, 44px); */
+/* } */
+/* html body .home-purpose-tabs { */
+/*   margin-top: clamp(20px, 3vw, 36px); */
+/* } */
+/* @media (max-width: 767px) { */
+/*   html body .home-purpose-copy { */
+/*     min-height: 0; */
+/*     padding: 24px 20px 22px; */
+/*   } */
+/*   html body .home-purpose-tabs { */
+/*     margin-top: 24px; */
+/*   } */
+/*   html body .home-purpose-image { */
+/*     min-height: 0; */
+/*     height: clamp(220px, 60vw, 320px); */
+/*   } */
+/* } */
+
+/*  About section: a bit more space above it (was clamp(24px, 3vw, 40px)) */
+/* html body .home-purpose { */
+/*   margin-top: clamp(40px, 5vw, 64px); */
+/* } */
+
 /* Home page, matched to the reference board. Loaded after home.css. */
 
 /* Hero copy */
@@ -210,18 +765,48 @@
   min-height: 0;
 }
 
-/* Collection tiles: copy from the former build */
+/* Collection tiles: editorial copy block.
+   Small eyebrow with a short rule, big uppercase title, readable description. */
+html body .collection-feature__copy {
+  gap: 0;
+}
 html body .collection-feature__copy .collection-feature__eyebrow {
-  margin-bottom: 6px;
-  color: rgb(255 255 255 / 85%);
-  font-size: clamp(9px, 0.8vw, 12px);
-  letter-spacing: 0.15em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 0.9vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 55%);
+}
+html body .collection-feature__copy .collection-feature__eyebrow::before {
+  content: "";
+  flex: 0 0 28px;
+  height: 1px;
+  background: rgb(255 255 255 / 90%);
 }
 html body .collection-feature__copy h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(1.3rem, 2.4vw, 2.1rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 50%);
+}
+html body .collection-feature__copy p {
+  max-width: 38ch;
+  margin: 0 0 18px;
+  color: rgb(255 255 255 / 96%);
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 500;
+  line-height: 1.5;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 55%);
 }
 html body .collection-feature__link {
   display: inline-flex;
@@ -230,11 +815,123 @@ html body .collection-feature__link {
   text-transform: uppercase;
 }
 
-/* Collection tiles: a fuller overlay so the white copy reads clearly on bright photos */
+/* Collection tiles: a slightly darker overlay, deepest behind the text */
 html body .collection-feature__shade {
   background:
-    linear-gradient(rgb(20 18 24 / 12%), rgb(20 18 24 / 12%)),
-    linear-gradient(180deg, rgb(20 18 24 / 0%) 28%, rgb(20 18 24 / 46%) 62%, rgb(20 18 24 / 78%) 100%);
+    linear-gradient(rgb(20 18 24 / 14%), rgb(20 18 24 / 14%)),
+    linear-gradient(180deg, rgb(20 18 24 / 0%) 32%, rgb(20 18 24 / 32%) 66%, rgb(20 18 24 / 66%) 100%);
+}
+
+/* Collection tiles: image zooms in on hover */
+html body .collection-feature__panel {
+  position: relative;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+html body .collection-feature__panel > img {
+  transform: scale(1);
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+@media (hover: hover) {
+  html body .collection-feature__panel:hover > img {
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .collection-feature__panel > img {
+    transition: none;
+  }
+  html body .collection-feature__panel:hover > img {
+    transform: none;
+  }
+}
+
+/* Collections heading: editorial, left aligned.
+   Chrome mark on the left, kicker + title beside it, one hairline underneath. */
+html body .collection-feature__header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(12px, 1.8vw, 20px);
+  margin: 6px 0 clamp(16px, 2vw, 24px);
+  padding-bottom: clamp(12px, 1.6vw, 18px);
+  border-bottom: 1px solid rgb(34 33 36 / 14%);
+  text-align: left;
+}
+html body .collection-feature__header .collection-feature__label {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  margin: 0;
+}
+html body .collection-feature__header .collection-feature__mark {
+  position: static;
+  display: block;
+  width: clamp(40px, 4.6vw, 64px);
+  height: auto;
+  margin: 0;
+  transform: none;
+  opacity: 1;
+}
+html body .collection-feature__heading {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+html body .collection-feature__kicker {
+  color: var(--selah-pink);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+html body .collection-feature__header .collection-feature__title {
+  margin: 0;
+  color: var(--selah-black);
+  font-family: var(--font-sans) !important;
+  font-variation-settings: normal !important;
+  font-weight: 700 !important;
+  font-size: clamp(1.6rem, 3.6vw, 2.8rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (max-width: 767px) {
+  html body .collection-feature__header {
+    margin: 4px 0 14px;
+    padding-bottom: 12px;
+  }
+  html body .collection-feature__header .collection-feature__title {
+    font-size: clamp(1.45rem, 6.6vw, 1.9rem);
+  }
+}
+
+/* Collection tiles: the whole card is clickable.
+   .collection-feature__cover is an invisible link over the card. The copy sits above it
+   but lets clicks pass through, so only the visible pill link catches its own clicks. */
+html body .collection-feature__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+html body .collection-feature__copy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+html body .collection-feature__link {
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  html body .collection-feature__panel:hover .collection-feature__link {
+    border-color: var(--selah-pink);
+    background: var(--selah-pink);
+  }
+}
+html body .collection-feature__panel:has(.collection-feature__link:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: -6px;
 }
 
 /* ───────────────────────────────────────────────────────────
@@ -279,20 +976,20 @@ html body .home-purpose-story .home-kicker {
 }
 html body .home-purpose-copy h2:not(#_) {
   max-width: 640px;
-  margin: 14px 0 18px;
+  margin: 12px 0 14px;
   color: #55535a;
-  font-size: clamp(1.9rem, 3.1vw, 3rem);
-  font-weight: 450 !important;
+  font-size: clamp(1.8rem, 2.7vw, 2.6rem);
+  font-weight: 700 !important;
   font-variation-settings: "wdth" 100;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   line-height: 1.12;
 }
 html body .home-purpose-story > p {
   max-width: 520px;
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   color: #77757c;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 /* Outlined pill → fills pink on hover */
@@ -319,9 +1016,9 @@ html body .home-purpose a.home-outline-button:not(#_):hover {
 /* Tab list: hairlines, quiet until active */
 html body .home-purpose-tabs button {
   border-top: 1px solid #cfd1d6;
-  padding: 16px 0;
+  padding: 12px 0;
   color: #a3a1a8;
-  font-size: clamp(18px, 1.8vw, 24px);
+  font-size: clamp(17px, 1.6vw, 22px);
   font-weight: 700;
   letter-spacing: -0.01em;
   opacity: 1;
@@ -455,8 +1152,7 @@ html body .home-purpose-image img:nth-child(odd) {
 }
 html body .home-purpose-story .home-kicker,
 html body .home-purpose-copy h2:not(#_),
-html body .home-purpose-tabs button,
-html body .home-purpose a.home-outline-button:not(#_) {
+html body .home-purpose-tabs button {
   text-transform: capitalize;
 }
 html body .home-purpose-story .home-kicker {
@@ -481,6 +1177,45 @@ html body .home-purpose-tabs button[aria-pressed="true"] {
   border-top-color: var(--selah-pink);
   color: #222124;
 }
+
+/* About button: ALL CAPS */
 html body .home-purpose a.home-outline-button:not(#_) {
-  text-transform: capitalize !important;
+  text-transform: uppercase !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* About card: shorter.
+   The 660px min-heights in home.css are already overridden here, so the height
+   comes from the content: padding, heading size and the gap above the tabs. */
+html body .home-purpose {
+  min-height: 0;
+}
+html body .home-purpose-copy,
+html body .home-purpose-image {
+  min-height: 460px;
+}
+html body .home-purpose-copy {
+  padding: clamp(24px, 3vw, 44px);
+}
+html body .home-purpose-tabs {
+  margin-top: clamp(20px, 3vw, 36px);
+}
+@media (max-width: 767px) {
+  html body .home-purpose-copy {
+    min-height: 0;
+    padding: 24px 20px 22px;
+  }
+  html body .home-purpose-tabs {
+    margin-top: 24px;
+  }
+  html body .home-purpose-image {
+    min-height: 0;
+    height: clamp(220px, 60vw, 320px);
+  }
+}
+
+/* About section: a bit more space above it (was clamp(24px, 3vw, 40px)) */
+html body .home-purpose {
+  margin-top: clamp(40px, 5vw, 64px);
 }
