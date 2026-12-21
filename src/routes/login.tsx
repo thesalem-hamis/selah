@@ -459,7 +459,7 @@
 //   );
 // }
 
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import { motion } from "framer-motion";
@@ -495,6 +495,8 @@ function LoginPage() {
   const { user, login, startRegistration, verifyRegistrationOtp, resendRegistrationOtp, ready } =
     useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.search as unknown as { from?: string })?.from;
   const [mode, setMode] = useState<AuthMode>("login");
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
@@ -509,9 +511,9 @@ function LoginPage() {
 
   useEffect(() => {
     if (ready && user) {
-      void navigate({ to: "/account", replace: true });
+      void navigate({ to: from ?? "/account", replace: true });
     }
-  }, [ready, user, navigate]);
+  }, [ready, user, navigate, from]);
 
   const handleGoogleSignIn = async () => {
     setIsGoogleBusy(true);
