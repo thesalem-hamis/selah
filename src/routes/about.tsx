@@ -1,6 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Cross, Feather, Heart, Plus, Shirt, Sparkles, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Cross,
+  Feather,
+  Heart,
+  Instagram,
+  Plus,
+  Shirt,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import { StoreLayout } from "@/components/store/StoreLayout";
 import {
   Accordion,
@@ -86,13 +96,12 @@ const faqs = [
 
 const line = "#e4e5e8";
 const pink = "#e83291";
-const media = "group relative overflow-hidden rounded-xl border border-[#e4e5e8] bg-white";
-const mediaFlat = "group relative overflow-hidden rounded-xl bg-white";
+/* Pictures: neatly cropped, rounded corners, thin border, gentle zoom on hover. */
+const media = "group relative overflow-hidden rounded-2xl border border-[#e4e5e8] bg-white";
+const mediaFlat = media;
 const img =
-  "size-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-105";
-const card = "absolute z-10 bg-[#f6f6f7] p-4 text-sm leading-relaxed text-[#5f5d63] md:text-base";
+  "size-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.03]";
 const small = "text-sm leading-relaxed text-[#5f5d63] md:text-base";
-const cardTitle = "text-base font-semibold capitalize text-[#222124]";
 const textLink =
   "mt-3 inline-flex items-center gap-1 text-sm font-semibold capitalize text-[#222124] hover:text-[#e83291] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e83291]";
 
@@ -111,34 +120,6 @@ function GridLines() {
         <span key={i} style={{ borderColor: line }} className={i > 0 ? "border-l" : ""} />
       ))}
     </div>
-  );
-}
-
-/** Concave corners that let a card merge into the image edge, like a cut-out. */
-function Notch({ at }: { at: "tl" | "bl" | "br" }) {
-  const g = (origin: string) => ({
-    background: `radial-gradient(circle at ${origin}, transparent 15.5px, #f6f6f7 16px)`,
-  });
-  const base = "pointer-events-none absolute size-4";
-  if (at === "tl")
-    return (
-      <>
-        <span aria-hidden="true" className={`${base} -right-4 top-0`} style={g("100% 100%")} />
-        <span aria-hidden="true" className={`${base} -bottom-4 left-0`} style={g("100% 100%")} />
-      </>
-    );
-  if (at === "bl")
-    return (
-      <>
-        <span aria-hidden="true" className={`${base} -right-4 bottom-0`} style={g("100% 0%")} />
-        <span aria-hidden="true" className={`${base} -top-4 left-0`} style={g("100% 0%")} />
-      </>
-    );
-  return (
-    <>
-      <span aria-hidden="true" className={`${base} -left-4 bottom-0`} style={g("0% 0%")} />
-      <span aria-hidden="true" className={`${base} -top-4 right-0`} style={g("0% 0%")} />
-    </>
   );
 }
 
@@ -203,39 +184,39 @@ function About() {
                 More Than a Tee – A Movement Towards Living Set Apart
               </h1>
 
-              <div className="mx-auto mt-10 grid max-w-5xl gap-3 md:mt-14 lg:grid-cols-12">
-                <div className={`${mediaFlat} aspect-[16/10] lg:col-span-9 lg:aspect-[2/1]`}>
-                  <img
-                    src="/selah6.jpeg"
-                    alt="Selah campaign: a green juice in a white zip-up"
-                    className={`${img} object-[center_18%]`}
-                  />
-                  <img
-                    src="/chrome2.png"
-                    alt=""
-                    aria-hidden="true"
-                    className="selah-float pointer-events-none absolute top-4 right-4 z-10 w-10 drop-shadow-md md:w-14"
-                  />
-                  <div
-                    className={`${card} bottom-0 left-0 w-[85%] rounded-tr-xl sm:w-[46%] lg:w-[40%]`}
-                  >
-                    <Notch at="bl" />
-                    <p>
-                      A faith-based label and community for women who want to look good, feel good,
-                      and keep Christ at the centre.
-                    </p>
-                    <a href="#our-story" className={textLink}>
-                      Our Story <ArrowRight aria-hidden="true" className="size-3" />
-                    </a>
+              <div className="mx-auto mt-10 max-w-5xl md:mt-14">
+                <div className="grid gap-3 lg:grid-cols-12">
+                  <div className={`${mediaFlat} aspect-[4/3] sm:aspect-[16/10] lg:col-span-9 lg:aspect-[16/9]`}>
+                    <img
+                      src="/selah6.jpeg"
+                      alt="Selah campaign: a green juice in a white zip-up"
+                      className={`${img} object-[center_22%]`}
+                    />
+                    <img
+                      src="/chrome2.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="selah-float pointer-events-none absolute top-4 right-4 z-10 w-10 drop-shadow-md md:w-14"
+                    />
+                  </div>
+
+                  <div className={`${mediaFlat} hidden lg:col-span-3 lg:block`}>
+                    <img
+                      src="/selah14.png"
+                      alt="Selah campaign: a quiet coffee in a Pretty & Prayed Up tee"
+                      className={`${img} object-[center_30%]`}
+                    />
                   </div>
                 </div>
 
-                <div className={`${mediaFlat} hidden lg:col-span-3 lg:block`}>
-                  <img
-                    src="/selah14.png"
-                    alt="Selah campaign: a quiet coffee in a Pretty & Prayed Up tee"
-                    className={`${img} object-[center_30%]`}
-                  />
+                <div className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+                  <p className={`${small} max-w-lg`}>
+                    A faith-based label and community for women who want to look good, feel good,
+                    and keep Christ at the centre.
+                  </p>
+                  <a href="#our-story" className={`${textLink} mt-0 shrink-0`}>
+                    Our Story <ArrowRight aria-hidden="true" className="size-3" />
+                  </a>
                 </div>
               </div>
             </section>
@@ -276,10 +257,8 @@ function About() {
             {/* Image + text column */}
             <Reveal>
               <section aria-labelledby="wear-title">
-                <div className="grid gap-3 lg:grid-cols-12">
-                  <div
-                    className={`${media} aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[20rem] lg:max-h-[22rem]`}
-                  >
+                <div className="grid items-center gap-3 lg:grid-cols-12">
+                  <div className={`${media} aspect-[4/3] lg:col-span-7 lg:aspect-[3/2] lg:max-h-[22rem]`}>
                     <img
                       src="/selah12.png"
                       alt="Two women in Selah Girl Society tees"
@@ -346,80 +325,36 @@ function About() {
               </section>
             </Reveal>
 
-            {/* Featured pieces: two big cards (static for now, no fetching) */}
-            <Reveal>
-              <section aria-labelledby="products-title">
-                <div className="mb-6 flex items-end justify-between gap-4">
-                  <h2 id="products-title" className="text-3xl font-semibold capitalize md:text-4xl">
-                    The Pieces
-                  </h2>
-                  <Link to="/shop" className={textLink}>
-                    Shop All <ArrowRight aria-hidden="true" className="size-3" />
-                  </Link>
-                </div>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {[1, 2].map((n) => (
-                    <Link
-                      key={n}
-                      to="/shop"
-                      className="group block overflow-hidden rounded-2xl border border-[#e4e5e8] bg-white p-3 transition-shadow duration-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e83291] motion-reduce:transition-none sm:p-4"
-                    >
-                      <div className="grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-[#f6f6f7]">
-                        <img
-                          src="/babytee.gif"
-                          alt="Selah Girl Society baby tee"
-                          loading="lazy"
-                          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
-                        />
-                      </div>
-                      <div className="flex items-center justify-between gap-3 px-1 pt-4 pb-1">
-                        <p className="text-base font-semibold capitalize md:text-lg">
-                          The Baby Tee
-                        </p>
-                        <span className="inline-flex items-center gap-1 text-sm font-semibold capitalize text-[#e83291]">
-                          Shop Now <ArrowRight aria-hidden="true" className="size-3" />
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            </Reveal>
-
-            {/* Full-width banner with title card top-left and text card bottom-right */}
+            {/* Full image, with the title and text underneath instead of on top of it */}
             <Reveal>
               <section aria-labelledby="community-title">
-                <div
-                  className={`${mediaFlat} mx-auto max-w-5xl aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]`}
-                >
-                  <img
-                    src="/828girls.png"
-                    alt="The 828 edition by the water"
-                    loading="lazy"
-                    className={img}
-                  />
-                  <div className={`${card} top-0 left-0 rounded-br-xl pr-8 sm:p-6 sm:pr-12`}>
-                    <Notch at="tl" />
+                <div className="mx-auto max-w-5xl">
+                  <div className={`${mediaFlat} aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]`}>
+                    <img
+                      src="/828girls.png"
+                      alt="The 828 edition by the water"
+                      loading="lazy"
+                      className={`${img} object-[center_40%]`}
+                    />
+                  </div>
+                  <div className="mt-6 grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
                     <h2
                       id="community-title"
-                      className="text-xl leading-tight font-semibold capitalize text-[#222124] md:text-3xl"
+                      className="text-2xl leading-tight font-semibold capitalize text-[#222124] md:text-4xl"
                     >
                       Carried by a Community.
                       <br />
                       Worn with Purpose.
                     </h2>
-                  </div>
-                  <div
-                    className={`${card} right-0 bottom-0 w-[85%] rounded-tl-xl sm:w-[40%] lg:w-[30%]`}
-                  >
-                    <Notch at="br" />
-                    <p>
-                      From the 828 edition to our white baby tees, women are choosing pieces that
-                      say what they believe.
-                    </p>
-                    <Link to="/shop" className={textLink}>
-                      Shop Selah <ArrowRight aria-hidden="true" className="size-3" />
-                    </Link>
+                    <div>
+                      <p className={small}>
+                        From the 828 edition to our white baby tees, women are choosing pieces that
+                        say what they believe.
+                      </p>
+                      <Link to="/shop" className={textLink}>
+                        Shop Selah <ArrowRight aria-hidden="true" className="size-3" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -456,6 +391,19 @@ function About() {
                     </AccordionItem>
                   ))}
                 </Accordion>
+
+                <div className="mx-auto mt-10 max-w-2xl text-center">
+                  <p className={small}>Still have a question? Reach out to us on Instagram.</p>
+                  <a
+                    href="https://www.instagram.com/selahgirlsociety/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#e83291] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#222124] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e83291]"
+                  >
+                    <Instagram aria-hidden="true" className="size-4" />
+                    @selahgirlsociety
+                  </a>
+                </div>
               </section>
             </Reveal>
           </div>

@@ -1,0 +1,346 @@
+/* Site menu: full-screen takeover. Light grey base (same as the site), big links, hot pink accents. */
+.sm-menu,
+.sm-menu *,
+.sm-menu *::before,
+.sm-menu *::after {
+  box-sizing: border-box;
+}
+
+.sm-menu {
+  --sm-bg: #f5f6f8;
+  --sm-pink: var(--selah-pink, #e83291);
+  --sm-ink: #222124;
+  --sm-ease: cubic-bezier(0.7, 0, 0.2, 1);
+  /* Where the circle reveal grows from. Adjust to sit under your hamburger button. */
+  --sm-origin: 44px 100px;
+  --sm-gutter: clamp(20px, 3.2vw, 64px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--sm-bg);
+  color: var(--sm-ink);
+  font-family: var(--font-sans);
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: circle(0 at var(--sm-origin));
+  transition:
+    clip-path 650ms var(--sm-ease),
+    visibility 0s linear 650ms;
+}
+.sm-menu.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: circle(150% at var(--sm-origin));
+  transition:
+    clip-path 800ms var(--sm-ease),
+    visibility 0s;
+}
+
+/* Top bar */
+.sm-menu__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) var(--sm-gutter) 12px;
+}
+.sm-menu__close {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--sm-ink);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 450ms var(--sm-ease),
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.sm-menu__close svg {
+  width: 22px;
+  height: 22px;
+}
+.sm-menu__close:hover,
+.sm-menu__close:focus-visible {
+  background: var(--sm-pink);
+  color: #fff;
+  transform: rotate(90deg);
+}
+.sm-menu__close:focus-visible {
+  outline: 3px solid var(--sm-pink);
+  outline-offset: 3px;
+}
+
+/* Scrolling body: the big links */
+.sm-menu__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px var(--sm-gutter) 32px;
+}
+.sm-menu__primary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+/* Big links: huge, tight, ruled rows. Hover paints the word white and pops an arrow. */
+.sm-links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sm-links li {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 400ms ease,
+    transform 500ms var(--sm-ease);
+}
+.sm-menu.is-open .sm-links li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms ease,
+    transform 800ms var(--sm-ease);
+  transition-delay: calc(280ms + var(--i, 0) * 80ms);
+}
+.sm-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(8px, 1.4vh, 16px) 0;
+  color: var(--sm-ink);
+  text-decoration: none;
+}
+.sm-link__label {
+  min-width: 0;
+  font-size: clamp(2.1rem, 10.5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  transition:
+    color 250ms ease,
+    transform 500ms var(--sm-ease);
+}
+.sm-link__go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(36px, 4.4vw, 62px);
+  height: clamp(36px, 4.4vw, 62px);
+  border-radius: 50%;
+  background: var(--sm-ink);
+  color: #fff;
+  transition:
+    transform 500ms var(--sm-ease),
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.sm-link__go svg {
+  width: clamp(18px, 2.2vw, 30px);
+  height: clamp(18px, 2.2vw, 30px);
+}
+.sm-link:focus-visible {
+  border-radius: 12px;
+  outline: 3px solid var(--sm-pink);
+  outline-offset: 4px;
+}
+.sm-link:focus-visible .sm-link__label {
+  color: var(--sm-pink);
+}
+
+/* Pill links */
+.sm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 400ms ease,
+    transform 500ms var(--sm-ease);
+}
+.sm-menu.is-open .sm-chips {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms ease,
+    transform 800ms var(--sm-ease);
+  transition-delay: calc(280ms + var(--i, 0) * 80ms);
+}
+.sm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sm-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 300ms var(--sm-ease);
+}
+.sm-chip svg {
+  width: 16px;
+  height: 16px;
+}
+.sm-chip:hover,
+.sm-chip:focus-visible {
+  background: var(--sm-pink);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.sm-chip:focus-visible {
+  outline: 3px solid var(--sm-ink);
+  outline-offset: 3px;
+}
+
+/* Bottom: currency pill */
+.sm-menu__foot {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  display: grid;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.sm-currency {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 var(--sm-gutter);
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.sm-currency__label {
+  color: var(--sm-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* Currency picker with flags: show the code, open the list upwards. */
+.sm-menu .sm-currency .selah-currency__button {
+  height: 36px;
+  gap: 6px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--sm-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.sm-menu .sm-currency .selah-currency__image {
+  width: 20px;
+  height: 20px;
+}
+.sm-menu .sm-currency .selah-currency__code {
+  display: inline;
+}
+.sm-menu .sm-currency .selah-currency__chevron {
+  width: 12px;
+  height: 12px;
+}
+.sm-menu .sm-currency .selah-currency__menu {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 10px);
+  left: 0;
+  transform: none;
+}
+
+/* Desktop: two columns */
+@media (min-width: 900px) {
+  .sm-link__label {
+    font-size: clamp(2.4rem, 5vw, 5.2rem);
+  }
+}
+
+/* Hover effects only where there is a real pointer. Touch screens always show the arrows. */
+@media (hover: hover) {
+  .sm-link__go {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.6);
+  }
+  .sm-link:hover .sm-link__label,
+  .sm-link:focus-visible .sm-link__label {
+    color: var(--sm-pink);
+    transform: translateX(18px);
+  }
+  .sm-link:hover .sm-link__go,
+  .sm-link:focus-visible .sm-link__go {
+    opacity: 1;
+    transform: none;
+    background: var(--sm-pink);
+    color: #fff;
+  }
+  /* The links you are not on turn into outlines */
+  .sm-links:hover .sm-link:not(:hover) .sm-link__label {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--sm-ink);
+  }
+}
+
+/* Phones and tablets: the small links stack in one column */
+@media (max-width: 899px) {
+  .sm-chips {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-menu,
+  .sm-menu.is-open {
+    clip-path: none;
+    transition: opacity 200ms ease, visibility 0s;
+    opacity: 0;
+  }
+  .sm-menu.is-open {
+    opacity: 1;
+  }
+  .sm-links li,
+  .sm-chips {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .sm-link__label,
+  .sm-link__go,
+  .sm-menu__close {
+    transition: none;
+  }
+}

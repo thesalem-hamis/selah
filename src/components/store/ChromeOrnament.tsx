@@ -1,4 +1,4 @@
-type ChromeVariant = "heart" | "star" | "chrome1" | "chrome3";
+type ChromeVariant = "heart" | "star" | "chrome1" | "chrome3" | "cutout";
 
 interface ChromeOrnamentProps {
   variant: ChromeVariant;
@@ -9,7 +9,8 @@ const sources: Record<ChromeVariant, string> = {
   heart: "/chrome5.png",
   star: "/chrome2.png",
   chrome1: "/chrome1.png",
-  chrome3: "/chrome3-cutout.png",
+  chrome3: "/chrome3.png",
+  cutout: "/chrome-cutout.png",
 };
 
 export function ChromeOrnament({ variant, className = "" }: ChromeOrnamentProps) {

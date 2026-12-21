@@ -1,0 +1,99 @@
+/* Checkout: soft focus states, hover feedback and the little summary perks. */
+.checkout-page input:not([type="radio"]):not([type="checkbox"]),
+.checkout-page select {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.checkout-page input:not([type="radio"]):not([type="checkbox"]):hover,
+.checkout-page select:hover {
+  border-color: #9ca3af;
+}
+
+.checkout-page input:not([type="radio"]):not([type="checkbox"]):focus,
+.checkout-page select:focus {
+  border-color: #222124;
+  box-shadow: 0 0 0 4px rgb(34 33 36 / 8%);
+}
+
+/* Radio rows (shipping method, payment, billing) */
+.checkout-page label.co-row,
+.checkout-page label.cursor-pointer {
+  transition: background-color 0.25s ease;
+}
+
+.checkout-page label.co-row:hover,
+.checkout-page label.cursor-pointer:hover {
+  background-color: rgb(0 0 0 / 3%);
+}
+
+.checkout-page input[type="radio"],
+.checkout-page input[type="checkbox"] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.checkout-page input[type="radio"]:active,
+.checkout-page input[type="checkbox"]:active {
+  transform: scale(0.82);
+}
+
+.co-toggle button:active {
+  transform: scale(0.97);
+}
+
+.co-toggle button {
+  transition:
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Reassurance lines under the totals */
+.co-perks {
+  display: grid;
+  gap: 18px;
+  margin: 8px 0 0;
+  padding: 24px 0 0;
+  list-style: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.co-perks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #222124;
+}
+
+.co-perks__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #c9247a;
+  background: #f2d7e8;
+  border: 1px solid #f2b8d9;
+  border-radius: 999px;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.co-perks li:hover .co-perks__icon {
+  color: #fff;
+  background: #e83291;
+  border-color: #e83291;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-page * {
+    transition-duration: 0.01ms !important;
+  }
+}

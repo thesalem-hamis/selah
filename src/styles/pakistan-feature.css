@@ -1,0 +1,143 @@
+/* Pakistan story: curved carousel of tall photos with a glass overlay. */
+.pk-feature {
+  position: relative;
+  height: 170svh;
+  margin: 0 0 24px;
+}
+.pk-feature__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+.pk-feature__frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(8px, 2svh, 20px);
+  padding: clamp(84px, 12svh, 112px) 20px clamp(22px, 4svh, 40px);
+  overflow: hidden;
+  background: #17151a;
+  color: #fff;
+  text-align: center;
+}
+.pk-feature__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 55%, rgb(232 50 145 / 22%), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgb(242 215 232 / 10%), transparent 70%);
+}
+
+.pk-feature__top,
+.pk-feature__bottom {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.pk-feature__kicker {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+html body .pk-feature__top h2 {
+  max-width: 980px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+.pk-feature__bottom p {
+  max-width: 640px;
+  margin: 0;
+  color: rgb(255 255 255 / 92%);
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 600;
+  line-height: 1.55;
+}
+html body .pk-feature__bottom .home-metal-button {
+  margin-top: 4px;
+  text-transform: capitalize !important;
+}
+
+/* The carousel */
+.pk-feature__stage {
+  --pk-h: clamp(220px, 100%, 520px);
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  perspective: 1300px;
+}
+.pk-feature__ring {
+  --pk-w: clamp(92px, 14.5svh, 170px);
+  position: absolute;
+  inset: 18px 0 34px;
+  transform-style: preserve-3d;
+}
+.pk-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--pk-w);
+  margin: 0 0 0 calc(var(--pk-w) / -2);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 22px;
+  background: #2a2730;
+  box-shadow: 0 28px 50px -28px rgb(0 0 0 / 70%);
+}
+.pk-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+/* Glass overlay: frosted sheen, soft darkening and a bright rim. */
+.pk-panel__glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 34%) 0%, rgb(255 255 255 / 6%) 34%, transparent 52%),
+    linear-gradient(180deg, rgb(20 18 26 / 10%) 0%, rgb(20 18 26 / 42%) 100%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 55%),
+    inset 0 0 0 1px rgb(255 255 255 / 10%);
+}
+
+@media (min-width: 900px) {
+  .pk-feature__ring {
+    --pk-w: clamp(150px, 19svh, 230px);
+  }
+}
+@media (max-width: 767px) {
+  .pk-feature {
+    height: 150svh;
+  }
+  .pk-feature__ring {
+    --pk-w: clamp(74px, 21vw, 110px);
+  }
+  .pk-panel {
+    border-radius: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-feature {
+    height: auto;
+  }
+  .pk-feature__sticky {
+    position: relative;
+    height: 100svh;
+  }
+}

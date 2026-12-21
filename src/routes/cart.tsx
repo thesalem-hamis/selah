@@ -149,20 +149,12 @@ function CartPage() {
           <h1 className="cart-page__title">Shopping Bag</h1>
         </header>
 
-        {cart.items.length === 0 ? (
-          <div className="flex flex-col items-center border-y border-black/10 py-32 text-center bg-[#FDF0F5]/30">
-            <p className="mb-8 text-lg md:text-xl tracking-wide text-gray-600 font-sans">
-              Your bag is waiting for something considered.
+        <div className="cart-page__layout">
+          {cart.items.length === 0 ? (
+            <p className="border-y border-black/10 py-24 text-center text-base">
+              Your cart is empty
             </p>
-            <Link
-              to="/shop"
-              className="selah-button selah-button--outline inline-flex h-12 items-center justify-center bg-[#1A1A1A] px-10 text-base font-semibold uppercase! tracking-[0.2em] text-white transition-colors hover:bg-[#E5348A]"
-            >
-              CONTINUE SHOPPING
-            </Link>
-          </div>
-        ) : (
-          <div className="cart-page__layout">
+          ) : (
             <div className="border-t border-black/10">
               {cart.items.map((item) => (
                 <article key={item.id} className="cart-page__item">
@@ -229,22 +221,23 @@ function CartPage() {
                 </article>
               ))}
             </div>
+          )}
 
-            <div className="lg:sticky lg:top-32 h-fit">
-              <OrderSummary
-                subtotal={cart.subtotal}
-                discount={cart.discount}
-                shipping={cart.shipping}
-                total={cart.total}
-                actionLabel="PROCEED TO CHECKOUT"
-                actionTo="/checkout"
-              />
-              <Link to="/shop" className="cart-page__continue selah-button selah-button--outline">
-                Continue Shopping
-              </Link>
-            </div>
+          <div className="lg:sticky lg:top-32 h-fit">
+            <OrderSummary
+              subtotal={cart.subtotal}
+              discount={cart.discount}
+              shipping={cart.shipping}
+              total={cart.total}
+              actionLabel="PROCEED TO CHECKOUT"
+              actionTo="/checkout"
+              actionDisabled={cart.items.length === 0}
+            />
+            <Link to="/shop" className="cart-page__continue selah-button selah-button--outline">
+              Continue Shopping
+            </Link>
           </div>
-        )}
+        </div>
       </div>
     </StoreLayout>
   );
