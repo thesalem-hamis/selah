@@ -391,8 +391,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      // Site pink browser bar on mobile Chrome, Safari and installed PWAs.
-      { name: "theme-color", content: "#e5348a" },
       { name: "color-scheme", content: "light" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { title: "Selah - Modern Modest Fashion" },
